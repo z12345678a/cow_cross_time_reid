@@ -1,0 +1,7 @@
+{
+  "dataset": "cows_2026",
+  "version": "v1",
+  "image_count": 0,
+  "fingerprint_sha256": "",
+  "manifest": "data/manifests/images_manifest.csv"
+}

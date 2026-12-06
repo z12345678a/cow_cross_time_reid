@@ -1,0 +1,37 @@
+# =============================================================
+# CowCrossTime-ReID 运行时依赖
+# 版本于 2026-12-02 在 cow_env（Python 3.10.21）实测锁定
+#
+# 注意：
+#   1) torch / torchvision 的 +cu121 版本来自 PyTorch 官方索引
+#   2) paddlepaddle-gpu 对 CUDA 版本敏感，如安装失败请对照 Paddle 官方索引
+#   3) torch 2.5.1+cu121 支持 sm_50–sm_90，不支持 Blackwell（sm_120）
+# =============================================================
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+# --- 深度学习框架 ---
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121
+
+# --- 检测 ---
+ultralytics==8.4.167
+faster-coco-eval==1.8.1
+
+# --- OCR ---
+paddlepaddle-gpu==2.6.2
+paddleocr==2.7.3
+
+# --- 图像与数值 ---
+opencv-python==4.6.0.66
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+pandas==2.3.3
+matplotlib==3.10.9
+pillow==12.3.0
+shapely==2.1.2
+
+# --- 工具 ---
+PyYAML==6.0.3
+tqdm==4.70.1

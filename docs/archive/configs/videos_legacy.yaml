@@ -1,0 +1,30 @@
+# =============================================================
+# videos.yaml —— 视频清单与数据集划分
+# 元数据为 2026-12-02 ffprobe 实测值
+# 严格按视频日期划分，禁止同一视频的帧跨集合
+# =============================================================
+
+resolution: [2560, 1440]
+fps: 25
+
+splits:
+  train: [9_25, 9_26, 9_27, 9_28]
+  val:   [9_29]
+  test:  [11_2, 11_3]
+
+videos:
+  9_25: {path: /data1/cow_multiview_new/cow_ear_tag_detection/raw_videos/9_25.mp4, frames: 85476,  duration_s: 3466.442, split: train}
+  9_26: {path: /data1/cow_multiview_new/cow_ear_tag_detection/raw_videos/9_26.mp4, frames: 86103,  duration_s: 3480.524, split: train}
+  9_27: {path: /data1/cow_multiview_new/cow_ear_tag_detection/raw_videos/9_27.mp4, frames: 88726,  duration_s: 3563.043, split: train}
+  9_28: {path: /data1/cow_multiview_new/cow_ear_tag_detection/raw_videos/9_28.mp4, frames: 87359,  duration_s: 3522.363, split: train}
+  9_29: {path: /data1/cow_multiview_new/cow_ear_tag_detection/raw_videos/9_29.mp4, frames: 85253,  duration_s: 3461.043, split: val}
+  11_2: {path: /data1/cow_multiview_new/cow_ear_tag_detection/raw_videos/11_2.mp4, frames: 90000,  duration_s: 3599.743, split: test}
+  11_3: {path: /data1/cow_multiview_new/cow_ear_tag_detection/raw_videos/11_3.mp4, frames: 90000,  duration_s: 3599.763, split: test}
+
+# 采样策略（经用户确认）
+sampling:
+  # 奶牛检测 + 跟踪
+  track_fps: 5
+  track_stride: 5
+  # 耳标沿用现有流水线结果（stride=10，0.4s），不重跑
+  eartag_stride: 10

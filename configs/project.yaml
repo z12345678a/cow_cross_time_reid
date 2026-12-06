@@ -1,0 +1,17 @@
+# =============================================================
+# 【已废弃 DEPRECATED】迁移期全局配置
+#
+# P5 起本项目不再读取此文件，也未保留任何服务器绝对路径。
+# 现行配置入口（全部使用相对路径 + ${...} 占位符）：
+#   configs/core/project.yaml        项目根、设备、随机种子、输出目录
+#   configs/datasets/cows_2026.yaml  视频清单与 train/val/test 划分
+#   configs/models/cow_det.yaml      奶牛检测权重
+#   configs/models/eartag_det.yaml   耳标检测权重
+#
+# 外部路径统一由 .env 管理（COW_VIDEO_ROOT / COW_REID_DATA_ROOT /
+# COW_REID_MODEL_ROOT），解析逻辑见 src/cow_reid/config.py。
+# 本文件仅为历史对照保留，请勿新增配置项。
+# =============================================================
+
+deprecated: true
+replaced_by: configs/core/project.yaml

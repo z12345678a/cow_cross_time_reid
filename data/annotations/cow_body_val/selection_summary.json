@@ -1,0 +1,137 @@
+{
+  "per_video": {
+    "9_25": {
+      "selected": 50,
+      "time_range_s": [
+        5.0,
+        3413.8
+      ],
+      "thresholds": {
+        "n_cows": 7,
+        "iomin": 0.8948
+      },
+      "category_counts": {
+        "crowded": 10,
+        "adhesion": 9,
+        "normal": 20,
+        "edge": 11
+      },
+      "avg_n_cows_pred": 6.52
+    },
+    "9_26": {
+      "selected": 50,
+      "time_range_s": [
+        5.0,
+        3442.8
+      ],
+      "thresholds": {
+        "n_cows": 7,
+        "iomin": 0.9299200000000001
+      },
+      "category_counts": {
+        "crowded": 12,
+        "normal": 20,
+        "edge": 9,
+        "adhesion": 9
+      },
+      "avg_n_cows_pred": 6.28
+    },
+    "9_27": {
+      "selected": 50,
+      "time_range_s": [
+        5.0,
+        3544.5
+      ],
+      "thresholds": {
+        "n_cows": 6,
+        "iomin": 0.7238999999999999
+      },
+      "category_counts": {
+        "crowded": 6,
+        "normal": 20,
+        "edge": 13,
+        "adhesion": 11
+      },
+      "avg_n_cows_pred": 4.56
+    },
+    "9_28": {
+      "selected": 50,
+      "time_range_s": [
+        5.0,
+        3489.2
+      ],
+      "thresholds": {
+        "n_cows": 6,
+        "iomin": 0.91832
+      },
+      "category_counts": {
+        "crowded": 11,
+        "normal": 20,
+        "edge": 13,
+        "adhesion": 6
+      },
+      "avg_n_cows_pred": 5.68
+    },
+    "9_29": {
+      "selected": 50,
+      "time_range_s": [
+        5.0,
+        3408.8
+      ],
+      "thresholds": {
+        "n_cows": 6,
+        "iomin": 0.9413800000000001
+      },
+      "category_counts": {
+        "crowded": 13,
+        "normal": 20,
+        "edge": 10,
+        "adhesion": 7
+      },
+      "avg_n_cows_pred": 6.16
+    },
+    "11_2": {
+      "selected": 50,
+      "time_range_s": [
+        5.0,
+        3594.7
+      ],
+      "thresholds": {
+        "n_cows": 6,
+        "iomin": 0.8966
+      },
+      "category_counts": {
+        "crowded": 14,
+        "normal": 20,
+        "edge": 9,
+        "adhesion": 7
+      },
+      "avg_n_cows_pred": 6.1
+    },
+    "11_3": {
+      "selected": 50,
+      "time_range_s": [
+        5.0,
+        3594.7
+      ],
+      "thresholds": {
+        "n_cows": 6,
+        "iomin": 0.83292
+      },
+      "category_counts": {
+        "crowded": 12,
+        "normal": 20,
+        "edge": 10,
+        "adhesion": 8
+      },
+      "avg_n_cows_pred": 6.06
+    }
+  },
+  "total": 350,
+  "quotas": {
+    "normal": 20,
+    "crowded": 12,
+    "adhesion": 10,
+    "edge": 8
+  }
+}

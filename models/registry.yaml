@@ -1,0 +1,152 @@
+schema_version: 1
+generated_at: '2026-12-02T22:17:18+08:00'
+generated_by: scripts/02_archive_models.py
+generator_sha256: b5687e88d7c38b0eb6564d93963ae07c2bb9f3f3962a9e6bef82d068b93d66b8
+path_base: models/
+status_values:
+- baseline
+- candidate
+- legacy_reference
+models:
+- name: eartag_det_yolov8n
+  task: ear_tag_detection
+  purpose: 耳标检测基线，用于身份登记（Ear ID 读取入口）
+  status: baseline
+  path: detector/eartag_yolov8n.pt
+  sha256: bee7f8eba8bde9d97f9f8dbec54dbce7426420cbee98e42144f5504b9b73736b
+  size_bytes: 6461219
+  framework: ultralytics 8.x / YOLOv8
+  architecture: YOLOv8n, nc=1 (ear_tag)
+  license:
+    framework: AGPL-3.0
+    weights: not_verified
+    verified: false
+    note: 框架为 AGPL-3.0；自训练权重许可证未由来源项目声明
+  training:
+    dataset: ear_tag_v1
+    dataset_size:
+      train: 2778
+      val: 682
+      test: 1438
+    args:
+      model: yolov8n.pt
+      imgsz: 1920
+      epochs: 80
+      patience: 15
+      batch: 4
+    verified: not_verified
+    note: 训练参数取自来源项目记录，未在本项目重新训练
+  metrics:
+  - name: mAP50
+    value: 0.9246
+    split: test 11_2+11_3
+    source: experiments/EXP-0001 (M0-1 复测)
+    verified: true
+  - name: mAP50-95
+    value: 0.6492
+    split: test 11_2+11_3
+    source: experiments/EXP-0001 (M0-1 复测)
+    verified: true
+  - name: precision
+    value: 0.855
+    split: test 11_2+11_3
+    source: experiments/EXP-0001 (M0-1 复测)
+    verified: true
+  - name: recall
+    value: 0.8451
+    split: test 11_2+11_3
+    source: experiments/EXP-0001 (M0-1 复测)
+    verified: true
+  usage: 可直接用于耳标检测；跨场景表现需持续抽检
+  source:
+    project: cow_ear_tag_detection
+    origin_path: /data1/cow_multiview_new/cow_ear_tag_detection/runs/detect/runs/ear_tag_v1/yolov8n_1920_b4/weights/best.pt
+    sha256_before_copy: bee7f8eba8bde9d97f9f8dbec54dbce7426420cbee98e42144f5504b9b73736b
+    sha256_after_copy: bee7f8eba8bde9d97f9f8dbec54dbce7426420cbee98e42144f5504b9b73736b
+    copy_action: reused
+    copied_at: '2026-12-02T22:17:17+08:00'
+  acquisition: 由本项目从来源项目复制归档；需按本文件 SHA256 校验
+- name: cow_det_yolov8s
+  task: cow_body_detection
+  purpose: 奶牛身体检测候选模型（M0-2 待验证，尚未验收）
+  status: candidate
+  path: detector/cow_yolov8s.pt
+  sha256: b474b94466de009d16abaa67a947aeaddbfc66a7d6689ee1619746fc9408310b
+  size_bytes: 22533162
+  framework: ultralytics 8.x / YOLOv8
+  architecture: YOLOv8s, nc=1 (cow)
+  license:
+    framework: AGPL-3.0
+    weights: not_verified
+    verified: false
+    note: 框架为 AGPL-3.0；自训练权重许可证未由来源项目声明
+  training:
+    dataset: cow_det（来源项目自建）
+    dataset_size:
+      train: 144
+      val: 37
+    args:
+      model: yolov8s_local.pt
+      imgsz: 960
+      epochs: 50
+      batch: 8
+    verified: not_verified
+    note: 指标来自来源项目训练日志，未在本项目复测
+  metrics:
+  - name: mAP50
+    value: 0.948
+    split: 来源项目 val
+    source: 旧项目训练日志
+    verified: false
+  - name: mAP50-95
+    value: 0.533
+    split: 来源项目 val
+    source: 旧项目训练日志
+    verified: false
+  usage: 仅可作为候选；未通过 M0-2 本场景标注评估前不得视为满足验收指标
+  source:
+    project: cow_multiview_new
+    origin_path: /data1/cow_multiview_new/cow_multiview_new/models/detector/yolov8s_cow.pt
+    sha256_before_copy: b474b94466de009d16abaa67a947aeaddbfc66a7d6689ee1619746fc9408310b
+    sha256_after_copy: b474b94466de009d16abaa67a947aeaddbfc66a7d6689ee1619746fc9408310b
+    copy_action: reused
+    copied_at: '2026-12-02T22:17:17+08:00'
+  acquisition: 由本项目从来源项目复制归档；需按本文件 SHA256 校验
+- name: reid_multiview_legacy
+  task: reid_feature_embedding
+  purpose: 历史多视角 ReID 权重，仅作参考归档
+  status: legacy_reference
+  path: reid/reid_multiview_legacy.pth
+  sha256: 39c66e71c17e06af4bf0ea550fb3577af20dad09561af1007c5fa1eef077126d
+  size_bytes: 46367763
+  framework: PyTorch
+  architecture: ResNet18 + 投影头（历史多视角训练）
+  license:
+    framework: BSD-3-Clause (torchvision)
+    weights: not_verified
+    verified: false
+    note: 来源项目未声明权重许可证
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+    note: 训练数据与参数未在来源项目中留存可核验记录
+  metrics: []
+  usage: 禁止用于当前单视角 ReID 实验，仅保留以便追溯历史结果
+  source:
+    project: cow_multiview_new
+    origin_path: /data1/cow_multiview_new/cow_multiview_new/models/reid/reid_multiview.pth
+    sha256_before_copy: 39c66e71c17e06af4bf0ea550fb3577af20dad09561af1007c5fa1eef077126d
+    sha256_after_copy: 39c66e71c17e06af4bf0ea550fb3577af20dad09561af1007c5fa1eef077126d
+    copy_action: reused
+    copied_at: '2026-12-02T22:17:17+08:00'
+  acquisition: 由本项目从来源项目复制归档；需按本文件 SHA256 校验
+  checkpoint_inspection:
+    format: dict
+    keys:
+    - backbone
+    - proj
+    detail:
+      backbone: state_dict(120 tensors)
+      proj: state_dict(9 tensors)
+    verified: true

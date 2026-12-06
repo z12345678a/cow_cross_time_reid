@@ -1,0 +1,41 @@
+# =============================================================
+# 数据集 cows_2026
+# 严格按视频日期划分，禁止同一视频的帧跨集合
+# 视频文件本身不入库，根目录由 ${VIDEO_ROOT} 提供
+# =============================================================
+
+name: cows_2026
+version: v1
+description: 单牛舍固定机位监控视频，2560x1440 / 25 FPS
+
+# 视频根目录不写在此处，统一由 Config.video_path() 从 COW_VIDEO_ROOT 解析
+
+resolution: [2560, 1440]
+fps: 25
+
+splits:
+  train: ["9_25", "9_26", "9_27", "9_28"]
+  val: ["9_29"]
+  test: ["11_2", "11_3"]
+
+sampling:
+  # 奶牛检测与跟踪
+  track_fps: 5
+  track_stride: 5
+  # 耳标沿用历史流水线结果（0.4 s）
+  eartag_stride: 10
+
+videos:
+  # 注意：视频名必须加引号，否则 PyYAML 会把 9_25 解析为整数 925
+  "9_25": {file: 9_25.mp4, frames: 85476, duration_s: 3466.442, split: train}
+  "9_26": {file: 9_26.mp4, frames: 86103, duration_s: 3480.524, split: train}
+  "9_27": {file: 9_27.mp4, frames: 88726, duration_s: 3563.043, split: train}
+  "9_28": {file: 9_28.mp4, frames: 87359, duration_s: 3522.363, split: train}
+  "9_29": {file: 9_29.mp4, frames: 85253, duration_s: 3461.043, split: val}
+  "11_2": {file: 11_2.mp4, frames: 90000, duration_s: 3599.743, split: test}
+  "11_3": {file: 11_3.mp4, frames: 90000, duration_s: 3599.763, split: test}
+
+# 抽帧图片（由历史抽帧迁移而来，图片本身不入库）
+frames:
+  dir: ${DATA_ROOT}/images
+  manifest: ${DATA_ROOT}/manifests/images_manifest.csv

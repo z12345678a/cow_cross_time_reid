@@ -1,0 +1,3 @@
+exp_id,date,stage,status,conclusion,git_commit
+EXP-0001,2026-12-02,M0-1,completed,"ear_tag_v1 test split (11_2+11_3) mAP50=0.9246, mAP50-95=0.6492",
+EXP-0002,2026-12-02,M0-2,awaiting_annotation,"350 张标注材料已生成，等待人工标注后计算奶牛检测指标",

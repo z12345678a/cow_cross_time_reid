@@ -1,0 +1,2 @@
+commit: <填写 git rev-parse HEAD>
+dirty: <true|false>

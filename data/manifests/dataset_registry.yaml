@@ -1,0 +1,68 @@
+dataset:
+  name: cows_2026
+  version: v1
+  created_at: '2026-12-02T20:55:24+08:00'
+  image_count: 4898
+  total_bytes: 7553053417
+  total_human: 7.03 GiB
+  fingerprint_sha256: ddfb40592e8cae1e40ec4a4e4549d39dab03b62814f8ce408f7cef0cf713ce4d
+  resolution:
+  - 2560
+  - 1440
+  fps: 25
+  split_rule: 按视频日期划分，禁止帧级随机划分
+  splits:
+    train:
+    - '9_25'
+    - '9_26'
+    - '9_27'
+    - '9_28'
+    val:
+    - '9_29'
+    test:
+    - '11_2'
+    - '11_3'
+  videos:
+    '9_25':
+      count: 683
+      bytes: 996022528
+      split: train
+    '9_26':
+      count: 688
+      bytes: 1167139774
+      split: train
+    '9_27':
+      count: 709
+      bytes: 1217386547
+      split: train
+    '9_28':
+      count: 698
+      bytes: 972400780
+      split: train
+    '9_29':
+      count: 682
+      bytes: 1022171148
+      split: val
+    '11_2':
+      count: 719
+      bytes: 1068172820
+      split: test
+    '11_3':
+      count: 719
+      bytes: 1109759820
+      split: test
+  source:
+    project: cow_ear_tag_detection
+    frames_root: /data1/cow_multiview_new/cow_ear_tag_detection/frames
+    metadata: /data1/cow_multiview_new/cow_ear_tag_detection/frames/frames_metadata.csv
+    copy_mode: shutil.copy2
+    source_readonly: true
+  artifacts:
+    manifest: data/manifests/images_manifest.csv
+    checksums: data/manifests/checksums/images_sha256.txt
+  import:
+    tool: scripts/01_import_frames.py
+    tool_sha256: ba1951d0e588397f102d30a63c81da864635df678e59a829ded451cbacc848eb
+    python: 3.10.21
+    verified: sha256_per_file
+    nlink_check: passed

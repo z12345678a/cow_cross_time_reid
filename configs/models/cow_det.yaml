@@ -1,0 +1,32 @@
+# =============================================================
+# 奶牛身体检测器
+# 权重不入库，迁移后在 models/registry.yaml 中登记并校验 SHA256
+# =============================================================
+
+name: cow_det_yolov8s
+task: cow_body_detection
+architecture: yolov8s
+weights: ${MODEL_ROOT}/detector/cow_yolov8s.pt
+sha256: b474b94466de009d16abaa67a947aeaddbfc66a7d6689ee1619746fc9408310b
+size_bytes: 22533162
+
+classes:
+  0: cow
+nc: 1
+
+infer:
+  imgsz: 1280
+  conf: 0.25
+  iou: 0.6
+  max_det: 100
+
+provenance:
+  source_project: cow_multiview_new
+  origin_name: yolov8s_cow.pt
+  dataset: cow_det
+  dataset_size: {train: 144, val: 37}
+  train_args: {model: yolov8s_local.pt, imgsz: 960, epochs: 50, batch: 8}
+  metrics: {mAP50: 0.948, mAP50_95: 0.533}
+
+status: baseline
+note: 本场景尚未做独立验证，M0-2 标注完成后重新评估

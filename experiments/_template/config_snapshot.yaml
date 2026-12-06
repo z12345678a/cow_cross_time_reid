@@ -1,0 +1,5 @@
+# 本次实验完整配置快照（运行时复制，勿手改）
+# 示例：
+# project: configs/core/project.yaml
+# dataset: configs/datasets/cows_2026.yaml
+# model: configs/models/cow_det.yaml

@@ -1,0 +1,23 @@
+# 统一换行，避免跨平台协作产生无意义 diff
+* text=auto eol=lf
+
+# 代码与文本
+*.py    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.csv   text eol=lf
+*.txt   text eol=lf
+*.sh    text eol=lf
+
+# 二进制，禁止 diff 与换行转换
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.bmp   binary
+*.mp4   binary
+*.avi   binary
+*.pt    binary
+*.pth   binary
+*.onnx  binary
