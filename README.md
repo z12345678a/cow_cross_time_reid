@@ -142,6 +142,7 @@ PYTHONPATH=src pytest tests/test_no_abs_paths.py -v
 | [技术实施方案](docs/技术实施方案.md) | 研究目标、技术路线、里程碑（冻结） |
 | [工程规范](docs/工程规范.md) | 文档、数据、权重、实验与 Git 规则 |
 | [ADR-0001](docs/adr/ADR-0001-项目独立化与协作架构.md) | 架构决策 |
+| [标注规范](data/annotations/cow_body/v1/README_标注规范.md) | 奶牛身体 bbox 人工标注规则 |
 | [Phase 1-3 审计与收敛报告](reports/refactor/) | 8 份源码/脚本/数据/模型/配置审计 + Phase 2/3 + Round 1 执行 |
 | [五阶段主线映射审计](reports/refactor/phase4_five_phase_mapping.md) | 每阶段完整度评估 |
 
