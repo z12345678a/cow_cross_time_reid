@@ -18,21 +18,28 @@ LEGACY_ALLOWLIST: set[str] = {
     # configs/project.yaml 中 external.ear_tag_project_root 保留默认绝对路径
     # （作为 ${ENV:...} 的 default，方便迁移到新机器时开箱即用）
     "configs/project.yaml",
-    # 当前 v2 管线脚本（显式引用外部项目路径作为跨目录依赖入口）
-    "scripts/build_925_gallery_viewer.py",
-    "scripts/build_926_confirmed_gallery.py",
-    "scripts/build_926_cross_date_queries.py",
-    "scripts/build_926_ear_tag_registration.py",
-    "scripts/build_926_full_inspection.py",
-    "scripts/build_926_gallery.py",
-    "scripts/build_gallery_review.py",
-    "scripts/build_reid_v2_dataset.py",
-    "scripts/build_segmentation_review.py",
-    "scripts/improve_926_head_binding.py",
-    "scripts/recover_926_samples.py",
-    "scripts/toy_baseline_reid.py",
-    "scripts/v2_migrate_data.py",
-    "scripts/validate_seg_review_decisions.py",
+    # Phase 1 耳钉登记
+    "scripts/phase_a_identity/build_926_ear_tag_registration.py",
+    # Phase 2 奶牛感知
+    "scripts/phase_b_segmentation/build_segmentation_review.py",
+    "scripts/phase_b_segmentation/build_925_gallery_viewer.py",
+    "scripts/phase_b_segmentation/build_gallery_review.py",
+    "scripts/phase_b_segmentation/validate_seg_review_decisions.py",
+    # Phase 3 身份关联与图库
+    "scripts/phase_c_association/build_926_confirmed_gallery.py",
+    "scripts/phase_c_association/build_926_gallery.py",
+    "scripts/phase_c_association/build_926_full_inspection.py",
+    "scripts/phase_c_association/build_926_cross_date_queries.py",
+    "scripts/phase_c_association/build_identity_adjudication.py",
+    "scripts/phase_c_association/improve_926_head_binding.py",
+    "scripts/phase_c_association/recover_926_samples.py",
+    # Phase 4 ReID
+    "scripts/phase_d_features/build_reid_v2_dataset.py",
+    "scripts/phase_d_features/build_reid_manifests.py",
+    "scripts/phase_d_features/toy_baseline_reid.py",
+    "scripts/phase_d_features/train_reid_baseline.py",
+    "scripts/phase_d_features/v2_migrate_data.py",
+    "scripts/phase_d_features/v2_run_guard.py",
     # P2 migrated copy — same hardcoded fallback, will resolve via config in P2-5
     "src/cow_reid/identity/ear_tag_registry.py",
 }
