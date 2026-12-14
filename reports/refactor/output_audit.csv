@@ -1,0 +1,6 @@
+dir_path,size_human,file_count,dominant_file_types,purpose,references_current_code,formal_or_intermediate,can_archive,notes
+outputs/formal_update_20261210T200850/,290M,733,jpg/png/csv/json/md,V2 正式冻结数据（2026-12-10）,否,FORMAL,否,sha256 已锁 不得擅自归档
+outputs/stage3_seg_review/,225M,628,jpg/html/csv,9_25/9_26 实例分割人工审核,否,FORMAL,否,审核证据 不得擅自归档
+outputs/10_cross_date_925_926/,46M,189,jpg/png/csv/json,跨日期 ReID 评估产物,否,INTERMEDIATE,是,可归档 评估基线留存
+outputs/02_bindings/,861M,664,jpg/csv/md,绑定中间结果,否,INTERMEDIATE,是,M0 pipeline 已归档 可清理
+outputs/01_segmentation/,5.5G,8135,jpg,早期实例分割结果,否,EXPERIMENT,是,最大 历史探索产物

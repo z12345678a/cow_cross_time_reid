@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "cow-cross-time-reid"
+version = "0.2.0"
+description = "CowCrossTime-ReID: ear-tag anchored visual cross-time re-identification for dairy cattle"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "BSD-3-Clause"}
+authors = [
+    {name = "CowCrossTime-ReID Project"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Machine Vision",
+]
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python>=4.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+detect = [
+    "ultralytics>=8.0",
+]
+ocr = [
+    "paddlepaddle-gpu>=2.5",
+]
+reid = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+all = [
+    "cow-cross-time-reid[detect,ocr,reid,dev]",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

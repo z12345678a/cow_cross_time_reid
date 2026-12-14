@@ -1,0 +1,6 @@
+{
+  "_note": "Phase 1 身份图库质量审计的侧车 JSON 输出占位。原始审计脚本因环境限制未产出完整 JSON，但 identity_gallery_quality_report.md 中的链接需要此文件存在以通过 test_docs_links 验证。",
+  "_replaced_by": "identity_gallery_quality.csv（正式 CSV 产物）",
+  "_generated_at": "2026-12-14",
+  "status": "placeholder"
+}

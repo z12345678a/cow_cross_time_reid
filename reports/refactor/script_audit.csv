@@ -1,0 +1,25 @@
+﻿filename,lines,category,mainline_purpose,imports_ctreid,imports_cow_reid,hardcoded_paths,argparse_works,deprecation_marker
+_execute_cleanup.py,56,D,Phase 4 清理辅助脚本,False,False,1,False,False
+_generate_cleanup_manifest.py,329,D,Phase 4 清理辅助脚本,False,True,1,False,True
+build_925_gallery_viewer.py,681,B,主线 P1-P4 支撑脚本,False,False,1,False,False
+build_926_confirmed_gallery.py,993,A,主线 P3+P4 图库构建,True,False,2,True,False
+build_926_cross_date_queries.py,546,B,主线 P1-P4 支撑脚本,False,False,3,True,False
+build_926_ear_tag_registration.py,826,B,主线 P1-P4 支撑脚本,False,False,4,False,False
+build_926_full_inspection.py,560,B,主线 P1-P4 支撑脚本,False,False,1,False,False
+build_926_gallery.py,582,B,主线 P1-P4 支撑脚本,False,False,2,False,False
+build_gallery_review.py,747,B,主线 P1-P4 支撑脚本,False,False,2,True,False
+build_identity_adjudication.py,664,B,主线 P1-P4 支撑脚本,False,False,0,False,False
+build_identity_data_index.py,37,D,DEPRECATED 旧图库已删,False,False,0,False,True
+build_reid_manifests.py,245,B,主线 P1-P4 支撑脚本,False,False,0,False,False
+build_reid_v2_dataset.py,659,A,主线 P5 ReID 数据集构建,True,False,2,True,False
+build_segmentation_review.py,418,B,主线 P1-P4 支撑脚本,False,False,1,True,False
+evaluate_925_expanded_independent.py,568,A,主线 P6 评估,False,False,0,True,False
+evaluate_926_cross_date.py,396,A,主线 P6 跨日期评估,False,False,0,False,False
+improve_926_head_binding.py,696,B,主线 P1-P4 支撑脚本,False,False,2,False,False
+recover_926_samples.py,598,B,主线 P1-P4 支撑脚本,False,False,1,True,False
+review_weak_ids.py,247,C,历史脚本 主线无关,False,False,0,False,False
+toy_baseline_reid.py,465,B,ReID 训练基线,False,False,1,True,False
+train_reid_baseline.py,727,B,ReID 训练基线,False,False,0,False,False
+v2_migrate_data.py,544,B,主线 P1-P4 支撑脚本,False,False,1,True,False
+v2_run_guard.py,282,B,主线 P1-P4 支撑脚本,False,False,0,False,False
+validate_seg_review_decisions.py,211,B,主线 P1-P4 支撑脚本,False,False,1,True,False

@@ -1,0 +1,11 @@
+name,location,framework,architecture,size_bytes,status,task,verified,used_by_mainline,notes
+eartag_det_yolov8n,models/ear_tag/eartag_yolov8n.pt,ultralytics 8.x,YOLOv8n nc=1 ear_tag,6461219,baseline,ear_tag_detection,是 (EXP-0001 mAP50=0.9246),是,所有 build_926_* 脚本用
+cow_det_yolov8s,models/cow_segmentation/cow_yolov8s.pt,ultralytics 8.x,YOLOv8s nc=1 cow,22533162,candidate,cow_body_detection,否 (M0-2 待验收),否,脚本引用但未实际用
+cow_det_yolov8s_onnx,models/cow_segmentation/cow_yolov8s.onnx,ONNX,同 pt,44000000,candidate,cow_body_detection,否,否,导出产物
+yolov8s_best,models/cow_segmentation/yolov8s_best.pt,ultralytics 8.x,YOLOv8s,22500000,candidate,cow_body_detection,否,否,另一训练 run
+yolov8s_best_onnx,models/cow_segmentation/yolov8s_best.onnx,ONNX,同 pt,44000000,candidate,cow_body_detection,否,否,导出产物
+reid_multiview_legacy,models/reid/reid_multiview_legacy.pth,PyTorch,ResNet18+proj,46367763,legacy_reference,reid_feature_embedding,否,否,registry 标记 legacy 禁止用
+yolov8s_seg,external/yolov8s-seg.pt,ultralytics 8.x,YOLOv8s-seg,23000000,baseline,cow_segmentation,是 (实际在用),是,build_926_confirmed_gallery.py 用
+yolov8n_seg,external/yolov8-cow-segmentation/yolov8n-seg.pt,ultralytics 8.x,YOLOv8n-seg,6800000,candidate,cow_segmentation,否,否,备选
+yolov8n_det,external/yolov8-cow-segmentation/yolov8n.pt,ultralytics 8.x,YOLOv8n,6300000,candidate,cow_det,否,否,外部 repo 自带
+yolov8n_seg_train2,external/yolov8-cow-segmentation/runs/segment/train-2/weights/best.pt,ultralytics 8.x,YOLOv8n-seg,6500000,candidate,cow_segmentation,否,否,另一训练 run 导出
