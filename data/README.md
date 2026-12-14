@@ -38,5 +38,7 @@ data/
 
 ## 标注
 
-- 标注规范见 `data/annotations/cow_body_val/README_标注规范.md`。
-- 标注结果为 LabelMe / X-AnyLabeling JSON，经 `scripts/06_check_annotation.py` 校验。
+- 标注规范见 `data/annotations/cow_body/v1/README_标注规范.md`（单类别 `cow`）。
+- 第一批试标清单为 `data/annotations/cow_body/v1/pilot_20.csv`（20 张，覆盖 7 个视频与 4 类场景）。
+- 标注结果为 YOLO txt，用 `scripts/m0_06_check_yolo_labels.py` 校验。
+- 审计集只用于评估奶牛检测器，不进入训练集。

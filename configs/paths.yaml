@@ -1,0 +1,45 @@
+# =============================================================
+# 完整路径定义（合并自原 configs/core/project.yaml 与 configs/project.yaml）
+# 主配置入口：configs/project.yaml
+#
+# 本文件作为参考，列出所有标准目录的变量占位符形式。
+# 加载时实际使用的变量由 configs/project.yaml 提供。
+# =============================================================
+
+# -- 根变量 -------------------------------------------------
+# PROJECT_ROOT    项目根目录（自动查找）
+# DATA_ROOT       数据根目录（默认 <PROJECT_ROOT>/data）
+# MODEL_ROOT      权重根目录（默认 <PROJECT_ROOT>/models）
+# VIDEO_ROOT      原始视频根目录（来自环境变量）
+
+# -- 数据 ---------------------------------------------------
+raw: ${DATA_ROOT}/raw
+identity: ${DATA_ROOT}/identity
+ear_tag_evidence: ${DATA_ROOT}/ear_tag_evidence
+cow_visual_gallery: ${DATA_ROOT}/cow_visual_gallery
+features: ${DATA_ROOT}/features
+manifests: ${DATA_ROOT}/manifests
+annotations: ${DATA_ROOT}/annotations
+
+# -- 输出 ---------------------------------------------------
+outputs: ${PROJECT_ROOT}/outputs
+segmentation: ${PROJECT_ROOT}/outputs/01_segmentation
+bindings_c2: ${PROJECT_ROOT}/outputs/02_bindings/C2_archive
+bindings_c3: ${PROJECT_ROOT}/outputs/02_bindings/C3_current
+visual_database: ${PROJECT_ROOT}/outputs/03_visual_database
+
+# -- 模型 ---------------------------------------------------
+models: ${MODEL_ROOT}
+ear_tag_models: ${MODEL_ROOT}/ear_tag
+cow_seg_models: ${MODEL_ROOT}/cow_segmentation
+reid_models: ${MODEL_ROOT}/reid
+
+# -- 工程 ---------------------------------------------------
+configs: ${PROJECT_ROOT}/configs
+docs: ${PROJECT_ROOT}/docs
+src: ${PROJECT_ROOT}/src
+scripts: ${PROJECT_ROOT}/scripts
+experiments: ${PROJECT_ROOT}/experiments
+reports: ${PROJECT_ROOT}/reports
+logs: ${PROJECT_ROOT}/logs
+archive: ${PROJECT_ROOT}/archive

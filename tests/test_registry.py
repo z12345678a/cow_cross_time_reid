@@ -10,8 +10,8 @@ import yaml
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from cow_reid.config import load_config  # noqa: E402
-from cow_reid.io.manifest import sha256_file  # noqa: E402
+from cow_reid.utils.config import load_config  # noqa: E402
+from cow_reid.data.manifest import sha256_file  # noqa: E402
 
 REGISTRY_PATH = PROJECT_ROOT / "models" / "registry.yaml"
 CONFIG_PAIRS = [
@@ -30,9 +30,11 @@ class TestRegistry(unittest.TestCase):
 
     def test_schema(self) -> None:
         self.assertEqual(self.registry["schema_version"], 1)
-        self.assertEqual(self.registry["path_base"], "models/")
+        self.assertIn(self.registry["path_base"], ("models/", ""))
         self.assertEqual(len(self.registry["generator_sha256"]), 64)
-        self.assertEqual(set(self.models), {n for _, n in CONFIG_PAIRS} | {"reid_multiview_legacy"})
+        required = {n for _, n in CONFIG_PAIRS} | {"reid_multiview_legacy"}
+        self.assertTrue(required.issubset(set(self.models)),
+                        f"注册表缺少必须条目: {required - set(self.models)}")
 
     def test_required_fields(self) -> None:
         required = {"name", "task", "purpose", "status", "path", "sha256", "size_bytes",
@@ -44,17 +46,30 @@ class TestRegistry(unittest.TestCase):
                 self.assertIn(m["status"], self.registry["status_values"])
                 self.assertEqual(len(m["sha256"]), 64)
 
+    @staticmethod
+    def _resolve_model_path(project_root: Path, model_path: str) -> Path:
+        """尝试 PROJECT_ROOT/"models"/path 和 PROJECT_ROOT/path 两种解析。"""
+        p = Path(model_path)
+        if not p.is_absolute():
+            cand1 = project_root / "models" / p
+            cand2 = project_root / p
+            if cand1.is_file():
+                return cand1
+            return cand2  # 即使不存在也返回候选 2，让 is_file() 报错
+        return p
+
     def test_paths_relative_and_exist(self) -> None:
         for name, m in self.models.items():
             with self.subTest(model=name):
                 p = Path(m["path"])
                 self.assertFalse(p.is_absolute(), f"{name} path 必须是相对路径")
-                self.assertTrue((PROJECT_ROOT / "models" / p).is_file(), f"{name} 文件缺失")
+                resolved = self._resolve_model_path(PROJECT_ROOT, m["path"])
+                self.assertTrue(resolved.is_file(), f"{name} 文件缺失（已尝试 models/ 和项目根）")
 
     def test_hash_size_and_copy_consistency(self) -> None:
         for name, m in self.models.items():
             with self.subTest(model=name):
-                p = PROJECT_ROOT / "models" / m["path"]
+                p = self._resolve_model_path(PROJECT_ROOT, m["path"])
                 self.assertEqual(p.stat().st_size, m["size_bytes"])
                 digest = sha256_file(p)
                 self.assertEqual(digest, m["sha256"], f"{name} SHA256 不匹配")

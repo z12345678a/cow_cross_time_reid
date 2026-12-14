@@ -11,7 +11,7 @@ from unittest import mock
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from cow_reid.config import (  # noqa: E402
+from cow_reid.utils.config import (  # noqa: E402
     ConfigError,
     dataset_videos,
     find_project_root,
@@ -55,7 +55,7 @@ class TestProjectRoot(unittest.TestCase):
 class TestProjectConfig(EnvGuard):
     def setUp(self) -> None:
         super().setUp()
-        self.cfg = load_config("configs/core/project.yaml", project_root=PROJECT_ROOT)
+        self.cfg = load_config("configs/project.yaml", project_root=PROJECT_ROOT)
 
     def test_paths_resolved(self) -> None:
         self.assertEqual(self.cfg.project_root, PROJECT_ROOT)
@@ -75,7 +75,7 @@ class TestProjectConfig(EnvGuard):
 
     def test_overrides(self) -> None:
         cfg = load_config(
-            "configs/core/project.yaml",
+            "configs/project.yaml",
             project_root=PROJECT_ROOT,
             overrides={"runtime.device": 0, "project.seed": 7},
         )
@@ -87,17 +87,17 @@ class TestEnvOverride(EnvGuard):
     def test_data_root_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             os.environ["COW_REID_DATA_ROOT"] = tmp
-            cfg = load_config("configs/core/project.yaml", project_root=PROJECT_ROOT)
+            cfg = load_config("configs/project.yaml", project_root=PROJECT_ROOT)
             self.assertEqual(cfg.data_root, Path(tmp).resolve())
 
     def test_device_override(self) -> None:
         os.environ["COW_REID_DEVICE"] = "0"
-        cfg = load_config("configs/core/project.yaml", project_root=PROJECT_ROOT)
+        cfg = load_config("configs/project.yaml", project_root=PROJECT_ROOT)
         self.assertEqual(cfg.get_int("runtime.device"), 0)
 
     def test_seed_override(self) -> None:
         os.environ["COW_REID_SEED"] = "123"
-        cfg = load_config("configs/core/project.yaml", project_root=PROJECT_ROOT)
+        cfg = load_config("configs/project.yaml", project_root=PROJECT_ROOT)
         self.assertEqual(cfg.get_int("project.seed"), 123)
 
 
@@ -171,7 +171,7 @@ class TestModelConfig(EnvGuard):
         cfg = load_config("configs/models/cow_det.yaml", project_root=PROJECT_ROOT)
         self.assertEqual(
             cfg.path("weights"),
-            (PROJECT_ROOT / "models" / "detector" / "cow_yolov8s.pt").resolve(),
+            (PROJECT_ROOT / "models" / "cow_segmentation" / "cow_yolov8s.pt").resolve(),
         )
         self.assertEqual(len(cfg.get("sha256")), 64)
 
@@ -201,15 +201,15 @@ class TestDotenv(unittest.TestCase):
     def test_dotenv_is_used_by_loader(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "configs" / "core").mkdir(parents=True)
+            (root / "configs").mkdir(parents=True)
             (root / "src").mkdir()
-            (root / "configs" / "core" / "project.yaml").write_text(
+            (root / "configs" / "project.yaml").write_text(
                 "paths:\n  data: ${DATA_ROOT}\n", encoding="utf-8"
             )
             data_dir = root / "mydata"
             (root / ".env").write_text(f"COW_REID_DATA_ROOT={data_dir}\n", encoding="utf-8")
 
-            cfg = load_config("configs/core/project.yaml", project_root=root)
+            cfg = load_config("configs/project.yaml", project_root=root)
             self.assertEqual(cfg.data_root, data_dir.resolve())
 
 

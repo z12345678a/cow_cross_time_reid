@@ -6,7 +6,7 @@
 name: cow_det_yolov8s
 task: cow_body_detection
 architecture: yolov8s
-weights: ${MODEL_ROOT}/detector/cow_yolov8s.pt
+weights: ${MODEL_ROOT}/cow_segmentation/cow_yolov8s.pt
 sha256: b474b94466de009d16abaa67a947aeaddbfc66a7d6689ee1619746fc9408310b
 size_bytes: 22533162
 

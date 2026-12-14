@@ -196,7 +196,7 @@ class Config:
 # 加载入口
 # --------------------------------------------------------------------------
 def load_config(
-    path: str | Path = "configs/core/project.yaml",
+    path: str | Path = "configs/project.yaml",
     overrides: Mapping[str, Any] | None = None,
     project_root: str | Path | None = None,
     env_file: str | Path | None = None,

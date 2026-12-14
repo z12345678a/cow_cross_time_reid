@@ -16,7 +16,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from cow_reid.io.manifest import read_csv, sha256_file
+from cow_reid.data.manifest import read_csv, sha256_file
 
 PER_VIDEO_DEFAULT = 50
 QUOTAS_DEFAULT = {"normal": 20, "crowded": 12, "adhesion": 10, "edge": 8}

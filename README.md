@@ -2,6 +2,15 @@
 
 基于**耳标身份锚定**与**视觉外观特征学习**的奶牛跨时间个体重识别系统。
 
+> **V2 现状（2026-12-10）**
+> 本文下方部分章节（M0/M1、`src/cow_reid`、15 个身份）为历史记录。当前口径与入口以 [跨项目解析报告](reports/CROSS_PROJECT_ANALYSIS.md) 为准。
+>
+> - 身份入口：[data/identity/](data/identity/README.md)（`cow_identity.csv` / `identity_observations.csv` / `identity_relations.csv`）
+> - 图库入口：[data/gallery/gallery_manifest.csv](data/gallery/gallery_manifest.csv)
+> - 当前规模：46 个日期级观察、94 张可用图（A 67 + B 27）、8 个零可用、6 条跨日期关系全部 UNKNOWN
+> - 阶段状态：耳标检测与审核、V2 审计与图库迁移已完成；ReID 训练暂缓
+> - 脚本索引：[scripts/README.md](scripts/README.md)
+
 ## 项目目标
 
 让计算机像人脸识别一样认识牛舍中的每一头奶牛，且身份来源可追溯：
@@ -15,12 +24,30 @@
 - 牛体轨迹由奶牛检测与跟踪独立维持，与耳标是否可见解耦。
 - 宁可输出 `Unknown`，不可错认。
 
+## 数据归属与耳标接口
+
+耳标数据与牛体/ReID 数据分属两个项目，**耳标识别只维护一份**：
+
+| 数据 | 唯一归属 |
+|---|---|
+| 耳标检测模型、OCR、候选轨迹、耳标裁剪、Ear ID 确认与审核页 | `/data1/cow_multiview_new/cow_ear_tag_detection/ear_id_candidates/` |
+| 牛体检测/分割/跟踪、耳标-牛体绑定、牛体图库、ReID 特征与模型 | 本项目 |
+
+本项目只读引用耳标身份清单：
+
+- 配置：`configs/ear_tag_source.yaml`（已归档至 `archive/disputed_configs/`；当前入口见 `configs/core/project.yaml`）
+- 接口：[src/cow_reid/identity/ear_tag_registry.py](src/cow_reid/identity/ear_tag_registry.py)（P2 从 ctreid 迁移而来）
+- 交接清单：`cow_ear_tag_detection/ear_id_candidates/shared/identity_registry.csv`
+
+只有 `identity_status=confirmed` 且 `review_status=human_confirmed` 的 9_25 编号可作为
+有监督 ReID 身份锚点；9_26 的 `auto_confirmed` 仅用于查询/验证，候选编号不得自动升级。
+
 ## 当前状态
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | M0-1 | 耳标检测器独立测试集复测 | 已完成（mAP50 0.9246 / mAP50-95 0.6492） |
-| M0-2 | 奶牛检测器体检 · 标注材料准备 | 材料已生成，等待人工标注 |
+| M0-2 | 奶牛检测器体检 · 标注材料准备 | 350 张预检通过，20 张试标清单已生成，等待人工试标 |
 | P5 | 工程独立化收尾 | 已完成（配置、脚本、实验目录、Git 基线） |
 | M1 | 9_25 单视频最小闭环 | 未开始 |
 
@@ -34,8 +61,6 @@
 | [技术实施方案.md](docs/技术实施方案.md) | 技术基准（冻结） | 研究目标、技术路线、里程碑与评价指标 |
 | [工程规范.md](docs/工程规范.md) | 工程规范 | 文档、数据、权重、实验与 Git 规则 |
 | [ADR-0001](docs/adr/ADR-0001-项目独立化与协作架构.md) | 架构决策 | 项目独立化与协作架构的决策及后果 |
-| [M0-1 复测报告](reports/M0-1_耳标检测复测.md) | 实验记录 | 耳标检测器独立测试集复测 |
-| [M0-2 材料报告](reports/M0-2_标注材料准备.md) | 阶段报告 | 奶牛检测器体检、抽样与标注材料 |
 | [标注规范](data/annotations/cow_body_val/README_标注规范.md) | 使用指南 | 奶牛身体 bbox 人工标注规则 |
 
 新增文档前先查本表，同类内容不重复创建；具体规则见 `docs/工程规范.md`。
@@ -47,7 +72,7 @@ configs/        配置（全部使用相对路径，经统一解析）
 src/cow_reid/   核心算法库（检测/跟踪/耳标/绑定/裁剪/特征/ReID/匹配/评估）
 scripts/        运行入口（薄 CLI）
 tests/          单元测试与结构合规测试
-data/           数据（图片、原始视频引用、清单、标注）
+data/           数据（牛体图库、特征、清单、标注；耳标数据只读引用外部项目）
 models/         模型权重与登记表（权重不入 Git）
 experiments/    实验元数据（配置、环境、指纹、指标）
 outputs/        运行产物（不入 Git，可重建）
@@ -150,6 +175,23 @@ python scripts/m0_01_eartag_test_audit.py --config configs/detect_eartag.yaml
 ```
 
 `m0_02_check_frames.py`、`m0_03_select_cow_annotation.py`、`m0_04_build_annotation_panel.py` 已于 P5 停止维护，保留为带提示的存根，分别由 03、04（`--preview`）取代。
+
+### M0-2 审计集标注准备
+
+```bash
+# 350 张预检 + 生成 20 张试标清单（确定性、7 视频与 4 类场景覆盖）
+python scripts/m0_05_prepare_annotation.py
+
+# 标注工具/格式自检：合法 + 空标签 + 类别错误 + 坐标越界 + 格式错误 + 孤儿标签
+python scripts/m0_06_check_yolo_labels.py --self-test
+
+# 试标完成后做标签完整性检查
+python scripts/m0_06_check_yolo_labels.py \
+  --images-dir data/annotations/cow_body/v1/images \
+  --labels-dir data/annotations/cow_body/v1/labels
+```
+
+标注规范见 `data/annotations/cow_body/v1/README_标注规范.md`，试标清单为 `data/annotations/cow_body/v1/pilot_20.csv`。审计集只用于评估，不进入训练集。
 
 ## 实验规范
 

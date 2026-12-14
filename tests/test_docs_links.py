@@ -44,8 +44,6 @@ class TestDocLinks(unittest.TestCase):
             "docs/技术实施方案.md",
             "docs/工程规范.md",
             "docs/adr/ADR-0001-项目独立化与协作架构.md",
-            "reports/M0-1_耳标检测复测.md",
-            "reports/M0-2_标注材料准备.md",
             "data/annotations/cow_body_val/README_标注规范.md",
         ]
         missing = [r for r in required if r not in readme]

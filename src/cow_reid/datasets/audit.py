@@ -13,8 +13,8 @@ from pathlib import Path
 import cv2
 import yaml
 
-from cow_reid.config import Config
-from cow_reid.io.manifest import dataset_fingerprint, read_csv
+from cow_reid.utils.config import Config
+from cow_reid.data.manifest import dataset_fingerprint, read_csv
 
 EXPECTED_W, EXPECTED_H = 2560, 1440
 EXPECTED_FPS = 25

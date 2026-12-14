@@ -2,7 +2,7 @@ schema_version: 1
 generated_at: '2026-12-02T22:17:18+08:00'
 generated_by: scripts/02_archive_models.py
 generator_sha256: b5687e88d7c38b0eb6564d93963ae07c2bb9f3f3962a9e6bef82d068b93d66b8
-path_base: models/
+path_base: ""  # 所有 path 字段均相对项目根（models/ 和 external/ 统一）
 status_values:
 - baseline
 - candidate
@@ -12,7 +12,7 @@ models:
   task: ear_tag_detection
   purpose: 耳标检测基线，用于身份登记（Ear ID 读取入口）
   status: baseline
-  path: detector/eartag_yolov8n.pt
+  path: ear_tag/eartag_yolov8n.pt
   sha256: bee7f8eba8bde9d97f9f8dbec54dbce7426420cbee98e42144f5504b9b73736b
   size_bytes: 6461219
   framework: ultralytics 8.x / YOLOv8
@@ -70,7 +70,7 @@ models:
   task: cow_body_detection
   purpose: 奶牛身体检测候选模型（M0-2 待验证，尚未验收）
   status: candidate
-  path: detector/cow_yolov8s.pt
+  path: cow_segmentation/cow_yolov8s.pt
   sha256: b474b94466de009d16abaa67a947aeaddbfc66a7d6689ee1619746fc9408310b
   size_bytes: 22533162
   framework: ultralytics 8.x / YOLOv8
@@ -150,3 +150,212 @@ models:
       backbone: state_dict(120 tensors)
       proj: state_dict(9 tensors)
     verified: true
+
+# ---------------------------------------------------------------------------
+# 以下 7 条由 P2-4 补全注册（2026-12-14），覆盖 mainline 使用的分割权重与候选模型
+# path 字段相对项目根（含 external/），非 models/ 子目录
+# ---------------------------------------------------------------------------
+- name: cow_seg_yolov8s_seg_mainline
+  task: cow_segmentation
+  purpose: 主线奶牛分割模型，build_926_confirmed_gallery.py 实际使用的分割权重
+  status: baseline
+  path: external/yolov8s-seg.pt
+  sha256: 0bac0770b55e5eb5b76a61bc535673288dcec36c2bc0cd25ee0d584c632f3413
+  size_bytes: 23914764
+  framework: ultralytics 8.x / YOLOv8
+  architecture: YOLOv8s-seg
+  verified: true
+  usage: 主线分割入口；由 build_926_confirmed_gallery.py 直接加载。每次迁移需用 sha256 校验。
+  license:
+    framework: AGPL-3.0
+    weights: not_verified
+    verified: false
+    note: YOLOv8 framework 为 AGPL-3.0；权重来源未声明许可证
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+    note: 来源项目未留存可核验训练记录
+  metrics: []
+  source:
+    project: external
+    origin_path: /data1/cow_multiview_new/cow_cross_time_reid/external/yolov8s-seg.pt
+    sha256_before_copy: 0bac0770b55e5eb5b76a61bc535673288dcec36c2bc0cd25ee0d584c632f3413
+    sha256_after_copy: 0bac0770b55e5eb5b76a61bc535673288dcec36c2bc0cd25ee0d584c632f3413
+    copy_action: reused
+    verified_at: '2026-12-14'
+  acquisition: P2-4 现场 sha256 计算确认，非归档脚本来源
+
+- name: cow_seg_yolov8n_seg_candidate
+  task: cow_segmentation
+  purpose: 轻量级奶牛分割候选（nano 版本），资源受限时可对比评估
+  status: candidate
+  path: external/yolov8-cow-segmentation/yolov8n-seg.pt
+  sha256: a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c
+  size_bytes: 7071756
+  framework: ultralytics 8.x / YOLOv8
+  architecture: YOLOv8n-seg
+  verified: false
+  usage: 候选；未通过主线场景评估前不得替换 baseline。
+  license:
+    framework: AGPL-3.0
+    weights: not_verified
+    verified: false
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+  metrics: []
+  source:
+    project: external/yolov8-cow-segmentation
+    origin_path: /data1/cow_multiview_new/cow_cross_time_reid/external/yolov8-cow-segmentation/yolov8n-seg.pt
+    sha256_before_copy: a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c
+    sha256_after_copy: a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c
+    copy_action: reused
+    verified_at: '2026-12-14'
+  acquisition: P2-4 现场 sha256 计算确认
+
+- name: cow_det_yolov8n_candidate
+  task: cow_body_detection
+  purpose: nano 版本奶牛检测候选
+  status: candidate
+  path: external/yolov8-cow-segmentation/yolov8n.pt
+  sha256: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+  size_bytes: 6549796
+  framework: ultralytics 8.x / YOLOv8
+  architecture: YOLOv8n, nc=1 (cow)
+  verified: false
+  usage: 候选；替代 models/cow_segmentation/cow_yolov8s.pt 的轻量选项。
+  license:
+    framework: AGPL-3.0
+    weights: not_verified
+    verified: false
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+  metrics: []
+  source:
+    project: external/yolov8-cow-segmentation
+    origin_path: /data1/cow_multiview_new/cow_cross_time_reid/external/yolov8-cow-segmentation/yolov8n.pt
+    sha256_before_copy: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+    sha256_after_copy: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+    copy_action: reused
+    verified_at: '2026-12-14'
+  acquisition: P2-4 现场 sha256 计算确认
+
+- name: cow_seg_train2_best_candidate
+  task: cow_segmentation
+  purpose: 另一轮分割训练（train-2）的 best.pt
+  status: candidate
+  path: external/yolov8-cow-segmentation/runs/segment/train-2/weights/best.pt
+  sha256: e418051fc70b40a5f1abf72c001453da9f0f25730f78f321c1f9914773168a56
+  size_bytes: 6776180
+  framework: ultralytics 8.x / YOLOv8
+  architecture: YOLOv8n-seg (train-2)
+  verified: false
+  usage: 候选；同系列 train-2 结果，需与 train-1 及 baseline 对比。
+  license:
+    framework: AGPL-3.0
+    weights: not_verified
+    verified: false
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+  metrics: []
+  source:
+    project: external/yolov8-cow-segmentation
+    origin_path: /data1/cow_multiview_new/cow_cross_time_reid/external/yolov8-cow-segmentation/runs/segment/train-2/weights/best.pt
+    sha256_before_copy: e418051fc70b40a5f1abf72c001453da9f0f25730f78f321c1f9914773168a56
+    sha256_after_copy: e418051fc70b40a5f1abf72c001453da9f0f25730f78f321c1f9914773168a56
+    copy_action: reused
+    verified_at: '2026-12-14'
+  acquisition: P2-4 现场 sha256 计算确认
+
+- name: cow_seg_yolov8s_onnx_candidate
+  task: cow_segmentation
+  purpose: YOLOv8s-seg 的 ONNX 导出版本
+  status: candidate
+  path: models/cow_segmentation/cow_yolov8s.onnx
+  sha256: 8f5901c879e584b681176d4d874882ea986491a917a304d361f3212d6ae08d8a
+  size_bytes: 45250344
+  framework: ONNX Runtime
+  architecture: YOLOv8s-seg (ONNX exported)
+  verified: false
+  usage: 推理加速候选；需验证 ONNX 导出精度损失。
+  license:
+    framework: BSD-3-Clause / ONNX Runtime
+    weights: not_verified
+    verified: false
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+  metrics: []
+  source:
+    project: models/cow_segmentation
+    origin_path: /data1/cow_multiview_new/cow_cross_time_reid/models/cow_segmentation/cow_yolov8s.onnx
+    sha256_before_copy: 8f5901c879e584b681176d4d874882ea986491a917a304d361f3212d6ae08d8a
+    sha256_after_copy: 8f5901c879e584b681176d4d874882ea986491a917a304d361f3212d6ae08d8a
+    copy_action: reused
+    verified_at: '2026-12-14'
+  acquisition: P2-4 现场 sha256 计算确认
+
+- name: cow_seg_yolov8s_best_candidate
+  task: cow_segmentation
+  purpose: 另一个 YOLOv8s-seg 训练 run 的 best.pt
+  status: candidate
+  path: models/cow_segmentation/yolov8s_best.pt
+  sha256: d08212315c4a7e17bd5ca54010393869fe2e542bd1785c9eec60c7402289296d
+  size_bytes: 22524387
+  framework: ultralytics 8.x / YOLOv8
+  architecture: YOLOv8s-seg
+  verified: false
+  usage: 候选；与 baseline yolov8s-seg.pt 精度对比用。
+  license:
+    framework: AGPL-3.0
+    weights: not_verified
+    verified: false
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+  metrics: []
+  source:
+    project: models/cow_segmentation
+    origin_path: /data1/cow_multiview_new/cow_cross_time_reid/models/cow_segmentation/yolov8s_best.pt
+    sha256_before_copy: d08212315c4a7e17bd5ca54010393869fe2e542bd1785c9eec60c7402289296d
+    sha256_after_copy: d08212315c4a7e17bd5ca54010393869fe2e542bd1785c9eec60c7402289296d
+    copy_action: reused
+    verified_at: '2026-12-14'
+  acquisition: P2-4 现场 sha256 计算确认
+
+- name: cow_seg_yolov8s_best_onnx_candidate
+  task: cow_segmentation
+  purpose: yolov8s_best.pt 的 ONNX 导出版本
+  status: candidate
+  path: models/cow_segmentation/yolov8s_best.onnx
+  sha256: 1b8c21817a0f3d5fd57d91d93e53f98fa1af41dbdcf79842718cff9769a64c78
+  size_bytes: 45250750
+  framework: ONNX Runtime
+  architecture: YOLOv8s-seg (ONNX exported)
+  verified: false
+  usage: 推理加速候选；需验证 ONNX 导出精度损失。
+  license:
+    framework: BSD-3-Clause / ONNX Runtime
+    weights: not_verified
+    verified: false
+  training:
+    dataset: unknown
+    args: unknown
+    verified: not_verified
+  metrics: []
+  source:
+    project: models/cow_segmentation
+    origin_path: /data1/cow_multiview_new/cow_cross_time_reid/models/cow_segmentation/yolov8s_best.onnx
+    sha256_before_copy: 1b8c21817a0f3d5fd57d91d93e53f98fa1af41dbdcf79842718cff9769a64c78
+    sha256_after_copy: 1b8c21817a0f3d5fd57d91d93e53f98fa1af41dbdcf79842718cff9769a64c78
+    copy_action: reused
+    verified_at: '2026-12-14'
+  acquisition: P2-4 现场 sha256 计算确认

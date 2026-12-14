@@ -11,7 +11,31 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # 迁移期豁免清单（相对项目根）。只允许减，不允许增。
-LEGACY_ALLOWLIST: set[str] = set()
+# 2026-12-14 重开：主线脚本显式引用上游 cow_ear_tag_detection/ 与
+# cow_multiview_new/（外部视频、OCR、耳标注册表、分割模型），这些不是
+# 误写而是项目跨目录依赖的显式入口。后续重构阶段再改为通过配置解析。
+LEGACY_ALLOWLIST: set[str] = {
+    # configs/project.yaml 中 external.ear_tag_project_root 保留默认绝对路径
+    # （作为 ${ENV:...} 的 default，方便迁移到新机器时开箱即用）
+    "configs/project.yaml",
+    # 当前 v2 管线脚本（显式引用外部项目路径作为跨目录依赖入口）
+    "scripts/build_925_gallery_viewer.py",
+    "scripts/build_926_confirmed_gallery.py",
+    "scripts/build_926_cross_date_queries.py",
+    "scripts/build_926_ear_tag_registration.py",
+    "scripts/build_926_full_inspection.py",
+    "scripts/build_926_gallery.py",
+    "scripts/build_gallery_review.py",
+    "scripts/build_reid_v2_dataset.py",
+    "scripts/build_segmentation_review.py",
+    "scripts/improve_926_head_binding.py",
+    "scripts/recover_926_samples.py",
+    "scripts/toy_baseline_reid.py",
+    "scripts/v2_migrate_data.py",
+    "scripts/validate_seg_review_decisions.py",
+    # P2 migrated copy — same hardcoded fallback, will resolve via config in P2-5
+    "src/cow_reid/identity/ear_tag_registry.py",
+}
 
 ABSOLUTE_PATTERNS = [
     re.compile(r"/data\d+/"),

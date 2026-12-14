@@ -6,8 +6,8 @@
 
 | 名称 | 用途 | 状态 | 文件 |
 |---|---|---|---|
-| `eartag_det_yolov8n` | 耳标检测（身份登记入口） | baseline | `detector/eartag_yolov8n.pt` |
-| `cow_det_yolov8s` | 奶牛身体检测 | candidate | `detector/cow_yolov8s.pt` |
+| `eartag_det_yolov8n` | 耳标检测（身份登记入口） | baseline | `ear_tag/eartag_yolov8n.pt` |
+| `cow_det_yolov8s` | 奶牛身体检测 | candidate | `cow_segmentation/cow_yolov8s.pt` |
 | `reid_multiview_legacy` | 历史多视角 ReID | legacy_reference（禁止使用） | `reid/reid_multiview_legacy.pth` |
 
 模型配置与注册表一一对应：

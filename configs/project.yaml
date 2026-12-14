@@ -1,17 +1,47 @@
 # =============================================================
-# 【已废弃 DEPRECATED】迁移期全局配置
-#
-# P5 起本项目不再读取此文件，也未保留任何服务器绝对路径。
-# 现行配置入口（全部使用相对路径 + ${...} 占位符）：
-#   configs/core/project.yaml        项目根、设备、随机种子、输出目录
-#   configs/datasets/cows_2026.yaml  视频清单与 train/val/test 划分
-#   configs/models/cow_det.yaml      奶牛检测权重
-#   configs/models/eartag_det.yaml   耳标检测权重
-#
-# 外部路径统一由 .env 管理（COW_VIDEO_ROOT / COW_REID_DATA_ROOT /
-# COW_REID_MODEL_ROOT），解析逻辑见 src/cow_reid/config.py。
-# 本文件仅为历史对照保留，请勿新增配置项。
+# 全局配置
+# 只允许相对路径与 ${...} 占位符，禁止出现服务器绝对路径
 # =============================================================
 
-deprecated: true
-replaced_by: configs/core/project.yaml
+project:
+  name: CowCrossTime-ReID
+  version: 0.1.0
+  seed: ${ENV:COW_REID_SEED:42}
+
+paths:
+  data: ${DATA_ROOT}
+  models: ${MODEL_ROOT}
+  outputs: ${PROJECT_ROOT}/outputs
+  logs: ${PROJECT_ROOT}/logs
+  experiments: ${PROJECT_ROOT}/experiments
+  reports: ${PROJECT_ROOT}/reports
+  # 数据分层（统一结构）
+  raw: ${DATA_ROOT}/raw
+  identity: ${DATA_ROOT}/identity
+  ear_tag_evidence: ${DATA_ROOT}/ear_tag_evidence
+  cow_visual_gallery: ${DATA_ROOT}/cow_visual_gallery
+  features: ${DATA_ROOT}/features
+  manifests: ${DATA_ROOT}/manifests
+  annotations: ${DATA_ROOT}/annotations
+  # 阶段输出
+  segmentation: ${PROJECT_ROOT}/outputs/01_segmentation
+  bindings_c2: ${PROJECT_ROOT}/outputs/02_bindings/C2_archive
+  bindings_c3: ${PROJECT_ROOT}/outputs/02_bindings/C3_current
+  visual_database: ${PROJECT_ROOT}/outputs/03_visual_database
+  # 模型分层
+  ear_tag_models: ${MODEL_ROOT}/ear_tag
+  cow_seg_models: ${MODEL_ROOT}/cow_segmentation
+  reid_models: ${MODEL_ROOT}/reid
+
+runtime:
+  # GPU 编号；-1 表示 CPU
+  device: ${ENV:COW_REID_DEVICE:1}
+  num_workers: 8
+
+# 外部项目依赖（跨项目脚本迁移期使用，设置环境变量后自动覆盖）
+external:
+  ear_tag_project_root: ${ENV:COW_EAR_TAG_PROJECT_ROOT:/data1/cow_multiview_new/cow_ear_tag_detection}
+
+compliance:
+  # 路径与依赖合规检查的开关（由 tests/ 使用）
+  forbid_absolute_paths_in_configs: true

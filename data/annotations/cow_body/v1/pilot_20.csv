@@ -1,0 +1,21 @@
+﻿pilot_order,sample_id,video,frame_index,timestamp_s,split,category,category_cn,image_rel_path,label_rel_path,annotation_status,selection_note
+1,0001,11_2,1000,40.0,test,crowded,奶牛拥挤,data/annotations/cow_body/v1/images/11_2_f001000.jpg,data/annotations/cow_body/v1/labels/11_2_f001000.txt,unlabeled,覆盖 11_2（第 2 张）
+2,0003,11_2,4500,179.99,test,normal,普通场景,data/annotations/cow_body/v1/images/11_2_f004500.jpg,data/annotations/cow_body/v1/labels/11_2_f004500.txt,unlabeled,覆盖 11_2（第 1 张）
+3,0015,11_2,27000,1079.92,test,adhesion,遮挡/相邻粘连,data/annotations/cow_body/v1/images/11_2_f027000.jpg,data/annotations/cow_body/v1/labels/11_2_f027000.txt,unlabeled,补齐类别 adhesion
+4,0051,11_3,500,20.0,test,crowded,奶牛拥挤,data/annotations/cow_body/v1/images/11_3_f000500.jpg,data/annotations/cow_body/v1/labels/11_3_f000500.txt,unlabeled,覆盖 11_3（第 1 张）
+5,0053,11_3,4875,194.99,test,normal,普通场景,data/annotations/cow_body/v1/images/11_3_f004875.jpg,data/annotations/cow_body/v1/labels/11_3_f004875.txt,unlabeled,覆盖 11_3（第 2 张）
+6,0056,11_3,10875,434.97,test,edge,画面边缘截断,data/annotations/cow_body/v1/images/11_3_f010875.jpg,data/annotations/cow_body/v1/labels/11_3_f010875.txt,unlabeled,补齐类别 edge
+7,0102,9_25,2750,109.96,train,adhesion,遮挡/相邻粘连,data/annotations/cow_body/v1/images/9_25_f002750.jpg,data/annotations/cow_body/v1/labels/9_25_f002750.txt,unlabeled,补齐类别 adhesion
+8,0103,9_25,4000,159.94,train,normal,普通场景,data/annotations/cow_body/v1/images/9_25_f004000.jpg,data/annotations/cow_body/v1/labels/9_25_f004000.txt,unlabeled,覆盖 9_25（第 1 张）
+9,0104,9_25,6125,244.91,train,normal,普通场景,data/annotations/cow_body/v1/images/9_25_f006125.jpg,data/annotations/cow_body/v1/labels/9_25_f006125.txt,unlabeled,覆盖 9_25（第 2 张）
+10,0151,9_26,1750,70.06,train,crowded,奶牛拥挤,data/annotations/cow_body/v1/images/9_26_f001750.jpg,data/annotations/cow_body/v1/labels/9_26_f001750.txt,unlabeled,覆盖 9_26（第 2 张）
+11,0152,9_26,3250,130.11,train,crowded,奶牛拥挤,data/annotations/cow_body/v1/images/9_26_f003250.jpg,data/annotations/cow_body/v1/labels/9_26_f003250.txt,unlabeled,补齐类别 crowded
+12,0153,9_26,4500,180.15,train,normal,普通场景,data/annotations/cow_body/v1/images/9_26_f004500.jpg,data/annotations/cow_body/v1/labels/9_26_f004500.txt,unlabeled,覆盖 9_26（第 1 张）
+13,0201,9_27,1625,64.99,train,crowded,奶牛拥挤,data/annotations/cow_body/v1/images/9_27_f001625.jpg,data/annotations/cow_body/v1/labels/9_27_f001625.txt,unlabeled,覆盖 9_27（第 1 张）
+14,0203,9_27,5375,214.97,train,normal,普通场景,data/annotations/cow_body/v1/images/9_27_f005375.jpg,data/annotations/cow_body/v1/labels/9_27_f005375.txt,unlabeled,覆盖 9_27（第 2 张）
+15,0206,9_27,9250,369.94,train,edge,画面边缘截断,data/annotations/cow_body/v1/images/9_27_f009250.jpg,data/annotations/cow_body/v1/labels/9_27_f009250.txt,unlabeled,补齐类别 edge
+16,0253,9_28,3625,144.97,train,normal,普通场景,data/annotations/cow_body/v1/images/9_28_f003625.jpg,data/annotations/cow_body/v1/labels/9_28_f003625.txt,unlabeled,覆盖 9_28（第 1 张）
+17,0254,9_28,6375,254.94,train,normal,普通场景,data/annotations/cow_body/v1/images/9_28_f006375.jpg,data/annotations/cow_body/v1/labels/9_28_f006375.txt,unlabeled,补齐类别 normal
+18,0256,9_28,9875,394.91,train,edge,画面边缘截断,data/annotations/cow_body/v1/images/9_28_f009875.jpg,data/annotations/cow_body/v1/labels/9_28_f009875.txt,unlabeled,覆盖 9_28（第 2 张）
+19,0301,9_29,375,14.99,val,crowded,奶牛拥挤,data/annotations/cow_body/v1/images/9_29_f000375.jpg,data/annotations/cow_body/v1/labels/9_29_f000375.txt,unlabeled,覆盖 9_29（第 1 张）
+20,0315,9_29,25500,1019.63,val,adhesion,遮挡/相邻粘连,data/annotations/cow_body/v1/images/9_29_f025500.jpg,data/annotations/cow_body/v1/labels/9_29_f025500.txt,unlabeled,覆盖 9_29（第 2 张）

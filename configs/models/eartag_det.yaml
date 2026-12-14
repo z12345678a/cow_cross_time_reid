@@ -6,7 +6,7 @@
 name: eartag_det_yolov8n
 task: ear_tag_detection
 architecture: yolov8n
-weights: ${MODEL_ROOT}/detector/eartag_yolov8n.pt
+weights: ${MODEL_ROOT}/ear_tag/eartag_yolov8n.pt
 sha256: bee7f8eba8bde9d97f9f8dbec54dbce7426420cbee98e42144f5504b9b73736b
 size_bytes: 6461219
 
