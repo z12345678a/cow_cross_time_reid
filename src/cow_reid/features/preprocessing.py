@@ -13,13 +13,13 @@ tests/test_reid_v2_preprocessing.py
     - compose_white() produces RGB output with background filled.
     - preprocess_paths() returns a (C, H, W) float ndarray — PyTorch-style.
 
-scripts/build_926_confirmed_gallery.py
+scripts/phase_c_association/03_build_confirmed_gallery_9_26.py
     - PreprocessConfig.load() must accept no args and default to the YAML at
       data/reid_v2/configs/preprocessing.yaml relative to the project root.
     - fit_image() is called with explicit is_mask / pad_to_square / fill.
     - save_rgb() must flip RGB→BGR before cv2.imwrite.
 
-scripts/build_reid_v2_dataset.py
+scripts/phase_d_features/01_build_reid_v2_dataset.py
     - prepare_ab() returns (a, b, mm) — all HWC ndarrays.
     - save_mask() writes a single-channel mask.
 """

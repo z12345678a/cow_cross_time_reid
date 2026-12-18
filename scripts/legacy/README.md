@@ -1,8 +1,7 @@
 # scripts/legacy 说明（仅标记，未移动任何脚本）
 
-> 最后更新：2026-12-10
-> **重要**：本目录只放这份说明，**所有 legacy 脚本仍在 `scripts/` 原位置**。
-> 它们依赖以项目根为基准的相对路径；如果移动到别的目录会断路径，因此不做物理移动。
+> 最后更新：2026-12-14
+> **重要**：本目录只放这份说明，legacy 脚本已归档到 `archive/disputed_scripts/`（`review_weak_ids.py` 在 `archive/scripts_phase3_dc/`），不再参与主线运行。
 > 2026-12-10 已删除 `data/cow_visual_gallery/` 和 `data/reid_v2/gallery_9_26_confirmed/`；依赖这两个目录的脚本仅作历史参考，无法再直接运行。
 
 ## 分类统计
@@ -64,47 +63,47 @@
 
 | 脚本 | 历史用途 | 已知旧目录依赖 |
 |---|---|---|
-| `build_926_gallery.py` | 9_26 图库构建 | `data/cow_visual_gallery` |
-| `build_926_full_inspection.py` | 9_26 全量检查页面 | `data/cow_visual_gallery` |
-| `build_926_ear_tag_registration.py` | 9_26 耳标身份登记 | `outputs/09_reid_baseline` |
-| `build_926_confirmed_gallery.py` | 9_26 人工确认图库 | `data/reid_v2` |
-| `build_926_cross_date_queries.py` | 9_26 跨日期查询清单 | `outputs/09_reid_baseline`、`outputs/10_cross_date_925_926` |
-| `recover_926_samples.py` | 9_26 关联失败样本恢复 | `data/cow_visual_gallery`、`data/reid_v2` |
-| `improve_926_head_binding.py` | 9_26 头部绑定改进 | `data/cow_visual_gallery` |
+| `01_build_gallery_9_26.py` | 9_26 图库构建 | `data/cow_visual_gallery` |
+| `02_build_full_inspection_9_26.py` | 9_26 全量检查页面 | `data/cow_visual_gallery` |
+| `01_build_ear_tag_registration_9_26.py` | 9_26 耳标身份登记 | `outputs/09_reid_baseline` |
+| `03_build_confirmed_gallery_9_26.py` | 9_26 人工确认图库 | `data/reid_v2` |
+| `04_build_cross_date_queries_9_26.py` | 9_26 跨日期查询清单 | `outputs/09_reid_baseline`、`outputs/10_cross_date_925_926` |
+| `05_recover_samples_9_26.py` | 9_26 关联失败样本恢复 | `data/cow_visual_gallery`、`data/reid_v2` |
+| `06_improve_head_binding_9_26.py` | 9_26 头部绑定改进 | `data/cow_visual_gallery` |
 
 ### D. 图库与身份（4 个）
 
 | 脚本 | 历史用途 | 已知旧目录依赖 |
 |---|---|---|
-| `build_925_gallery_viewer.py` | 9_25 图库浏览页 | `data/cow_visual_gallery`、`data/ear_tag_evidence`、`data/features`、`outputs/01_segmentation/02_bindings/03_visual_database` |
-| `build_gallery_review.py` | 图库人工审核页 | `data/cow_visual_gallery`、`data/features`、`outputs/01_segmentation/02_bindings/03_visual_database` |
-| `build_identity_adjudication.py` | 身份裁定页面 | `data/cow_visual_gallery`、`data/ear_tag_evidence`、`outputs/m1_3_phase_a_frame_collection` |
+| `03_build_gallery_viewer_9_25.py` | 9_25 图库浏览页 | `data/cow_visual_gallery`、`data/ear_tag_evidence`、`data/features`、`outputs/01_segmentation/02_bindings/03_visual_database` |
+| `02_build_gallery_review.py` | 图库人工审核页 | `data/cow_visual_gallery`、`data/features`、`outputs/01_segmentation/02_bindings/03_visual_database` |
+| `07_build_identity_adjudication.py` | 身份裁定页面 | `data/cow_visual_gallery`、`data/ear_tag_evidence`、`outputs/m1_3_phase_a_frame_collection` |
 | `review_weak_ids.py` | 弱证据身份复核 | 无历史目录引用 |
 
 ### E. ReID 旧版（3 个）
 
 | 脚本 | 历史用途 | 已知旧目录依赖 |
 |---|---|---|
-| `train_reid_baseline.py` | ResNet50+GeM+BNNeck 基线训练 | `data/cow_visual_gallery`、`data/features`、`outputs/09_reid_baseline` |
-| `build_reid_v2_dataset.py` | 旧 ReID v2 数据集构建 | `data/cow_visual_gallery`、`data/features`、`data/reid_v2` |
-| `build_reid_manifests.py` | 旧 ReID 清单构建 | `data/cow_visual_gallery`、`outputs/09_reid_baseline` |
+| `05_train_reid_baseline.py` | ResNet50+GeM+BNNeck 基线训练 | `data/cow_visual_gallery`、`data/features`、`outputs/09_reid_baseline` |
+| `01_build_reid_v2_dataset.py` | 旧 ReID v2 数据集构建 | `data/cow_visual_gallery`、`data/features`、`data/reid_v2` |
+| `02_build_reid_manifests.py` | 旧 ReID 清单构建 | `data/cow_visual_gallery`、`outputs/09_reid_baseline` |
 
 ### F. 评估（2 个）
 
 | 脚本 | 历史用途 | 已知旧目录依赖 |
 |---|---|---|
-| `evaluate_925_expanded_independent.py` | 9_25 扩展图库独立评估 | `data/cow_visual_gallery`、`data/features` |
-| `evaluate_926_cross_date.py` | 9_26 跨日期检索评估 | `data/features`、`outputs/09_reid_baseline`、`outputs/10_cross_date_925_926` |
+| `01_evaluate_expanded_9_25.py` | 9_25 扩展图库独立评估 | `data/cow_visual_gallery`、`data/features` |
+| `02_evaluate_cross_date_9_26.py` | 9_26 跨日期检索评估 | `data/features`、`outputs/09_reid_baseline`、`outputs/10_cross_date_925_926` |
 
 ## 使用规则
 
-1. **不要运行 legacy 脚本产出正式数据**；V2 身份与图库只由 `v2_migrate_data.py` 生成。
+1. **不要运行 legacy 脚本产出正式数据**；V2 身份与图库只由 `phase_d_features/03_migrate_data_v2.py` 生成。
 2. **不要移动或删除 legacy 脚本**：路径以项目根为基准，移动会断。
 3. legacy 脚本依赖的历史目录大部分保留；`data/cow_visual_gallery/` 和 `data/reid_v2/gallery_9_26_confirmed/` 已于 2026-12-10 删除，引用这两个目录的脚本不可再直接运行。
 4. 如需复现历史实验，先按脚本头部的输入输出说明确认依赖仍存在，再运行。
 5. 新的替代关系：
    - 身份表 → `data/identity/`（V2）
    - 图库 → `data/gallery/gallery_manifest.csv`（V2）
-   - 审计 → `audit_v2_data_assets.py`
-   - 迁移 → `v2_migrate_data.py`
-   - 图库统计 → `v2_gallery_stats.py`
+   - 审计 → `archive/scripts_phase3_dc/build_identity_data_index.py`（已停用）
+   - 迁移 → `phase_d_features/03_migrate_data_v2.py`
+   - 图库统计 → `archive/disputed_scripts/v2_gallery_stats.py`

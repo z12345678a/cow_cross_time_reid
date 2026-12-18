@@ -1,0 +1,7 @@
+ D src/cow_reid/__init__.py
+ D src/cow_reid/config.py
+ D src/cow_reid/datasets/__init__.py
+ D src/cow_reid/datasets/audit.py
+ D src/cow_reid/datasets/selection.py
+ D src/cow_reid/io/__init__.py
+ D src/cow_reid/io/manifest.py

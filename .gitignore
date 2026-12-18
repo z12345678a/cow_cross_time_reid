@@ -12,6 +12,28 @@ data/annotations/**/preview/thumbs/
 data/annotations/**/preview/contact_*.jpg
 data/annotations/**/preview/index.html
 
+# 图库样本：保留 data/gallery/images 和 masks，排除重复副本与备份
+data/identity_gallery/
+data/source_archive/
+data/_backup/
+data/reid_v2/
+data/ear_tag_evidence/
+data/features/
+data/splits/
+data/identity_bank
+!data/gallery/
+data/gallery/**/*.mp4
+data/gallery/**/*.avi
+data/gallery/**/*.pt
+data/gallery/**/*.pth
+
+# =============================================================
+# 归档与外部资产：全量排除（含大视频、旧脚本副本、外部 COCO 权重）
+# =============================================================
+archive/
+backups/
+external/
+
 # =============================================================
 # 模型权重：不入库，用 models/registry.yaml 登记
 # =============================================================
@@ -64,3 +86,10 @@ Thumbs.db
 *.zip
 *.tmp
 *.part
+
+# 手工备份与历史快照
+*.bak
+*.bak_*
+*.~
+_backup/
+reports/_recovery_backup/

@@ -1,0 +1,7 @@
+100644 blob b260d74ac1681f8d0db12c5461d741e4dfa5e95d	src/cow_reid/__init__.py
+100644 blob 6b5d5274ba66b7b263d4c18c406dcc1862918c57	src/cow_reid/config.py
+100644 blob 723d28bc7c6240c57bd969776708f61f44161f98	src/cow_reid/datasets/__init__.py
+100644 blob fde9f7198adf23e2b954289a16dc9a0f8bf41ef1	src/cow_reid/datasets/audit.py
+100644 blob 7965921469bf06175bb608a56bdd5dd0db6d50e3	src/cow_reid/datasets/selection.py
+100644 blob a2a172d3867154d4329266b3c426451332d7adef	src/cow_reid/io/__init__.py
+100644 blob 3c66793e322955c4b533539e9f6940f3e2c0ec6f	src/cow_reid/io/manifest.py

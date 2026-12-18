@@ -1,0 +1,52 @@
+path,size_bytes,kind,class,reason,action,depends_on,backup_dest
+configs/project.yaml,1293,file,KEEP_DIFFERS,Diff vs configs/core/project.yaml DIFFERS (exit=1); uses relative paths vs ${ROOT} vars. Keep both.,keep,configs/project.yaml != configs/core/project.yaml,
+scripts/m0_02_check_frames.py,0,file,D,DEPRECATED 存根; docstring says replaced by scripts/03_check_dataset.py,missing,,archive/disputed_scripts/
+scripts/m0_03_select_cow_annotation.py,0,file,D,DEPRECATED 存根; replaced by scripts/04_select_annotation.py,missing,,archive/disputed_scripts/
+scripts/m0_04_build_annotation_panel.py,0,file,D,DEPRECATED 存根; merged into scripts/04_select_annotation.py --preview,missing,,archive/disputed_scripts/
+scripts/m0_25_build_identity_registry_v1.py,0,file,D,Superseded by current annotations/identity_registry.csv,missing,,archive/disputed_scripts/
+scripts/m0_26_build_identity_bank_v0.py,0,file,D,Superseded by current data/identity_gallery/,missing,,archive/disputed_scripts/
+scripts/00_reorganize_project.py,0,file,D,One-shot migration; project is already reorganized,missing,,archive/disputed_scripts/
+scripts/02_archive_models.py,0,file,D,"One-shot; produced models/registry.yaml, done",missing,,archive/disputed_scripts/
+tests/test_yolo_labels.py,0,file,D,git fsck confirms cow_reid.datasets.yolo_labels NEVER existed; test is untracked,missing,,archive/disputed_tests/
+configs/ear_tag_source.yaml,0,file,D,OLD config with hard-coded absolute paths; replaced by configs/core/project.yaml,missing,,archive/disputed_configs/
+configs/detect_eartag.yaml,0,file,D,OLD eartag detector config; replaced by configs/models/eartag_det.yaml,missing,,archive/disputed_configs/
+scripts/m0_01_eartag_test_audit.py,0,file,C,Historical M0-1 eartag audit; pipeline superseded by v2,missing,scripts/m0_01 depends on configs/detect_eartag.yaml (also archived),archive/disputed_scripts/
+scripts/m0_05_prepare_annotation.py,0,file,C,Historical M0-2 annotation prep; pipeline superseded by 04_select_annotation.py,missing,,archive/disputed_scripts/
+scripts/m0_06_check_yolo_labels.py,0,file,C,Historical M0-2 label check; test_yolo_labels.py also archived as broken,missing,,archive/disputed_scripts/
+scripts/m0_07_import_ear_identity.py,0,file,C,Historical M0-3 ear identity import; replaced by v2 ear_tag_registry,missing,,archive/disputed_scripts/
+scripts/m0_08_extract_anchor_frames.py,0,file,C,Historical M0-4 anchor extraction; v2 pipeline supersedes,missing,,archive/disputed_scripts/
+scripts/m0_09_audit_cow_detector.py,0,file,C,Historical M0-5 cow detector audit; standalone diagnostics,missing,,archive/disputed_scripts/
+scripts/m0_10_audit_segmentation.py,0,file,C,Historical M0-6 seg audit; outputs archived,missing,,archive/disputed_scripts/
+scripts/m0_11_mask_quality_audit.py,0,file,C,Historical M0-7 mask quality audit,missing,,archive/disputed_scripts/
+scripts/m0_12_associate_ear_mask.py,0,file,C,Historical M0-8 ear-mask association,missing,,archive/disputed_scripts/
+scripts/m0_13_manual_review.py,0,file,C,Historical M0-9 manual review (interactive),missing,,archive/disputed_scripts/
+scripts/m0_14_tracking_pilot.py,0,file,C,Historical M0-10 tracking pilot; abandoned experiment,missing,,archive/disputed_scripts/
+scripts/m0_15_tracker_compare.py,0,file,C,Historical tracker comparison,missing,,archive/disputed_scripts/
+scripts/m0_16_identity_track_binding.py,0,file,C,Historical track→identity binding; superseded by m1_3_phase_c*,missing,,archive/disputed_scripts/
+scripts/m0_17_appearance_samples.py,0,file,C,Historical appearance sample gathering,missing,,archive/disputed_scripts/
+scripts/m0_18_manual_sample_review_prep.py,0,file,C,Historical review prep,missing,,archive/disputed_scripts/
+scripts/m0_19_review_assistant.py,0,file,C,Historical interactive review assistant,missing,,archive/disputed_scripts/
+scripts/m0_20_seg_10image_compare.py,0,file,C,Historical small-scale seg comparison,missing,,archive/disputed_scripts/
+scripts/m0_21_export_coco_masks_yoloseg.py,0,file,C,Historical mask export utility,missing,,archive/disputed_scripts/
+scripts/m0_22_build_seg_review_materials.py,0,file,C,Historical seg review material builder,missing,,archive/disputed_scripts/
+scripts/m0_23_build_m1_2_review_materials.py,0,file,C,Historical M1-2 review material builder,missing,,archive/disputed_scripts/
+scripts/m0_24_fill_m1_2_review.py,0,file,C,Historical M1-2 review filler,missing,,archive/disputed_scripts/
+scripts/m1_3_step1_ear_tag_evidence_audit.py,0,file,C,Historical M1-3 step1 ear-tag evidence audit; outputs archived,missing,,archive/disputed_scripts/
+scripts/m1_3_phase_b_cow_segmentation.py,0,file,C,Historical M1-3 phase B segmentation; outputs archived,missing,,archive/disputed_scripts/
+scripts/m1_3_phase_c_binding.py,0,file,C,Historical M1-3 phase C binding (v1); superseded by phase_c2/c3,missing,,archive/disputed_scripts/
+scripts/m1_3_phase_c2_head_aware_binding.py,0,file,C,Historical M1-3 phase C2 head-aware binding,missing,,archive/disputed_scripts/
+scripts/m1_3_phase_c3_head_endpoint_binding.py,0,file,C,Historical M1-3 phase C3 head-endpoint binding,missing,,archive/disputed_scripts/
+scripts/m1_3_phase_d_visual_database.py,0,file,C,Historical M1-3 phase D visual database builder,missing,,archive/disputed_scripts/
+scripts/m1_3_expand_925_gallery.py,0,file,C,Historical 9/25 gallery expansion; outputs archived,missing,,archive/disputed_scripts/
+scripts/00_check_config.py,0,file,C,Historical pre-flight config checker,missing,,archive/disputed_scripts/
+scripts/00_check_env.py,0,file,C,Historical pre-flight env checker,missing,,archive/disputed_scripts/
+scripts/01_import_frames.py,0,file,C,Historical frame importer; one-shot,missing,,archive/disputed_scripts/
+scripts/03_check_dataset.py,0,file,C,Historical dataset checker,missing,,archive/disputed_scripts/
+scripts/04_select_annotation.py,0,file,C,Historical annotation selector,missing,,archive/disputed_scripts/
+scripts/05_build_annotation_workspace.py,0,file,C,Historical annotation workspace builder,missing,,archive/disputed_scripts/
+scripts/06_check_annotation.py,0,file,C,Historical annotation checker,missing,,archive/disputed_scripts/
+scripts/07_audit_image_quality.py,0,file,C,Historical image quality audit script,missing,,archive/disputed_scripts/
+scripts/v2_gallery_stats.py,0,file,C,Historical gallery stats script,missing,,archive/disputed_scripts/
+scripts/audit_v2_data_assets.py,0,file,C,Historical v2 data asset auditor,missing,,archive/disputed_scripts/
+outputs/toy_baseline,0,dir,C,Historical toy baseline experiment; superseded by 09_reid_baseline + v2 pipeline,missing,,archive/disputed_scripts/
+outputs/09_reid_baseline,0,dir,C,Historical REID baseline (tensorboard + checkpoint); superseded by v2 pipeline,missing,,archive/disputed_scripts/

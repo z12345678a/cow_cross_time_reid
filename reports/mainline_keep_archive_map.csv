@@ -1,0 +1,129 @@
+﻿path,type,purpose,mainline_class,evidence,count,dependency,processing_suggestion
+,,分类说明 A主线必需 B未来需要 C历史可归档 D重复/无用途,,,,,
+src/,代码根目录,源码根,A,,,,
+src/cow_reid/,代码包,Config/audit/selection/manifest 工具库;21 个 M0 系列旧脚本依赖,C,M0 脚本全标记 DEPRECATED;主线 ctreid 不依赖 cow_reid,,configs/ outputs/m0_*/,保留但冻结 新代码不 import
+src/cow_reid/__init__.py,文件,,C,git 恢复自 HEAD,,,
+src/cow_reid/config.py,文件,Config 加载/路径解析,C,被 20+ M0 旧脚本 import,,configs/,冻结
+src/cow_reid/datasets/audit.py,文件,数据集审计,C,M0_09 等依赖,,configs/,冻结
+src/cow_reid/datasets/selection.py,文件,标注抽样,C,m0_05 依赖,,configs/,冻结
+src/cow_reid/io/manifest.py,文件,CSV/SHA256 写入,C,通用工具,,无,冻结
+src/ctreid/,代码包,ReID V2 预处理+身份注册表;主线唯一 ReID 代码,A,build_926_confirmed_gallery.py L27-30 build_reid_v2_dataset.py L37-40 test_reid_v2_preprocessing.py L16-18,2 生产脚本+1 测试,identity_registry.csv preprocessing.yaml,继续建设 补 preprocessing.py ear_tag_registry.py
+src/ctreid/__init__.py,文件,(stub),A,刚创建,,,
+src/ctreid/data/__init__.py,文件,(stub),A,,,,
+src/ctreid/reid_v2/__init__.py,文件,(stub),A,,,,
+src/ctreid/data/ear_tag_registry.py,文件,load_identity_registry get_confirmed_ids get_identity,A,build_926_confirmed_gallery.py L27 build_reid_v2_dataset.py L37,未写,identity_registry.csv,待实现 签名从调用点证明
+src/ctreid/reid_v2/preprocessing.py,文件,PreprocessConfig read_mask compose_white prepare_ab preprocess_paths fit_image save_rgb save_mask,A,test_reid_v2_preprocessing.py L16-18 build_926_confirmed_gallery.py L28-30,未写,data/reid_v2/configs/preprocessing.yaml,待实现 签名从测试证明
+models/,模型根目录,,A,,,,
+models/ear_tag/eartag_yolov8n.pt,模型,耳标检测 baseline mAP50=0.9246 verified,A,registry.yaml L21-64,6.2MB,YOLOv8n nc=1 ear_tag,直接复用 已验收
+models/cow_segmentation/cow_yolov8s.pt,模型,奶牛身体检测候选 未验收,B,registry.yaml L65-118,22MB,YOLOv8s nc=1 cow,M0-2 标注完成后验收
+models/cow_segmentation/cow_yolov8s.onnx,模型,同 pt 的 ONNX 导出,B,,,,与 pt 同步
+models/cow_segmentation/yolov8s_best.pt,模型,另一 cow det 训练 run,B,,,,与 pt 同步 可能淘汰
+models/cow_segmentation/yolov8s_best.onnx,模型,ONNX 导出,B,,,,同上
+models/reid/reid_multiview_legacy.pth,模型,历史多视角 ReID ResNet18+C44M registry 标记 legacy_reference,C,registry.yaml L119-174,45MB,,禁止用于当前实验
+models/registry.yaml,配置,模型唯一事实表,A,registry.yaml 全文,14 entries,,保留并更新
+configs/,配置根目录,,A,,,,
+configs/core/project.yaml,配置,核心项目路径/模型定义,A,被大多数主线脚本引用,,,保留
+configs/datasets/cows_2026.yaml,配置,2026 数据集定义,A,,,,保留
+configs/models/eartag_det.yaml,配置,耳标检测参数,A,,,,保留
+configs/models/cow_det.yaml,配置,奶牛检测参数,B,,,,候选模型配置
+configs/detect_eartag.yaml,配置,旧版耳标检测配置,C,已被 models/eartag_det.yaml 取代,,,可归档
+configs/project.yaml,配置,可能是 core/project.yaml 的副本,D,待比对 SHA256,,,若重复可归档
+configs/ear_tag_source.yaml,配置,旧耳标来源配置,C,已弃用,,,可归档
+data/,数据根目录,,A,,,,
+data/identity_gallery/index.csv,清单,94 行正式图库索引 crop_path mask_path SHA256,A,,94 rows,,主线图库核心清单
+data/gallery/,目录,376 crop JPG+67 mask PNG gallery_manifest.csv 156 rows,A,,376 jpg+67 png+manifest,,保留
+data/gallery/gallery_manifest.csv,清单,156 rows 含 train_gallery_candidate split assoc_method,A,,156 rows,,主线图库 manifest
+data/identity/,目录,3 个身份表,A,,,,
+data/identity/cow_identity.csv,清单,42 rows 奶牛个体登记,A,,42 rows,identity_observations+relations,保留
+data/identity/identity_observations.csv,清单,46 rows 观测记录,A,,46 rows,,保留
+data/identity/identity_relations.csv,清单,6 rows 合并关系,A,,6 rows,,保留
+data/reid_v2/,目录,ReID V2 数据集核心,A,,,,
+data/reid_v2/images/,目录,370 original_crop+370 masked_white+370 mask PNG,A,,1110 files,,processed 图像可独立使用
+data/reid_v2/manifests/,目录,7 个 CSV 清单,A,全 7 个 manifest,all_samples 409 train_candidates 123 cross_date_query 50 excluded 236 provisional 72 identity_summary 19 cross_date_reference 123,,注意 source_original_path 指向已删除的 cow_visual_gallery
+data/reid_v2/configs/preprocessing.yaml,配置,V2 预处理参数,A,,18 lines,,PreprocessConfig.load 默认输入
+data/reid_v2/reports/dataset_summary.json,报告,V2 构建统计,A,,full JSON,,保留
+data/reid_v2/recovery_9_26/,目录,9_26 样本恢复材料,B,,identity_expansion.csv + recovered_samples + recovery_report.md,,保留 recovery 后 2 样本待 review 后并入
+data/images/,目录,抽帧 9_25/9_26/9_27/9_28/9_29/11_2/11_3,A,,300+ frames per date,,原始视频帧来源
+data/manifests/,目录,数据集清单/校验,A,,dataset_registry.yaml + frames_audit.csv + images_manifest.csv + checksums/images_sha256.txt,,保留
+annotations/,标注目录,身份锚点表,A,,,,
+annotations/identity_anchors.csv,清单,12 rows 0659 9_25 身份锚点,A,,12 rows,仅 0659 写入 其它 ear_id 锚点在其它表,保留
+annotations/identity_registry.csv,清单,5 rows 身份登记,A,,5 rows,,保留
+external/,外部依赖,,,,,,
+external/yolov8s-seg.pt,模型,23MB YOLOv8s-seg build_926_confirmed_gallery.py L37 引用,A,,23MB,,主线实例分割直接依赖
+external/yolov8-cow-segmentation/,子项目,外部奶牛分割 repo 含 yolov8n-seg.pt 6.8M + notebook,B,,,,参考/可替代
+external/yolov8-cow-segmentation/yolov8n-seg.pt,模型,YOLOv8n-seg,B,,6.8M,,可选分割备选
+experiments/,实验,,A,,,,
+experiments/registry.csv,清单,2 条实验记录 + _template 结构,A,,EXP-0001 completed,,保留
+experiments/_template/,模板,实验产物结构模板,A,,可复用,,保留
+outputs/stage3_seg_review/,目录,9_25/9_26 实例分割审核 628 files + instances.csv,A,,628 files,data/gallery + identity_gallery 的上游来源,保留
+outputs/formal_update_20261210T200850/,目录,2026-12-10 正式更新产物 733 files,A,,733 files,SHA256 已锁,保留 V2 正式版本
+outputs/01_segmentation/,目录,8135 files 早期分割结果,B,,,,参考
+outputs/m1_3_phase_b_cow_segmentation/,目录,2339 files,B,,,,参考
+outputs/10_cross_date_925_926/,目录,189 files,B,,,,跨日期评估结果
+outputs/02_bindings/,目录,664 files,B,,,,绑定中间结果
+outputs/09_reid_baseline/,目录,16 files ReID baseline 训练结果,C,,,,历史 baseline 实验
+outputs/toy_baseline/,目录,9 files,C,,,,历史 toy baseline
+outputs/m1_3_*/,目录组,M1-3 pipeline 全阶段产物,C,,数千 files,,历史 pipeline 归档
+outputs/step4*/,目录组,step4b1 seg_audit step4c1 tracking step4d1 samples 等,C,step4b1 285 step4c1 184 step4d1 248,,M0 pipeline 阶段产物 M0 全弃用后归档
+outputs/00_audit/,目录,30 files 早期审计,D,,,,重复
+outputs/03_visual_database/,目录,17 files 旧 visual database,D,,,,已被 m1_3_phase_d 取代
+scripts/,脚本根目录,,A,,,,
+scripts/build_reid_v2_dataset.py,脚本,核心 V2 数据集构建 imports ctreid,A,docstring L3-8 + imports L37-40,,ctreid preprocessing.yaml,保留并完善
+scripts/build_926_confirmed_gallery.py,脚本,9_26 已确认身份图库 imports ctreid,A,docstring + imports L27-30,,ctreid identity_registry.csv,保留
+scripts/build_926_cross_date_queries.py,脚本,9_26 跨日期 Query 集构建,A,,,,保留
+scripts/build_926_ear_tag_registration.py,脚本,9_26 耳标登记重建,A,,,,保留
+scripts/build_926_full_inspection.py,脚本,9_26 可视化检查,A,,,,保留
+scripts/build_926_gallery.py,脚本,9_26 图库建设,A,,,,保留
+scripts/build_segmentation_review.py,脚本,阶段3分割审核,A,,,,保留
+scripts/validate_seg_review_decisions.py,脚本,分割审核校验,A,,,,保留
+scripts/recover_926_samples.py,脚本,9_26 样本恢复,A,,,,保留
+scripts/v2_migrate_data.py,脚本,V2 迁移工具,A,,,,保留
+scripts/v2_run_guard.py,脚本,V2 安全工具,A,,,,保留
+scripts/build_925_gallery_viewer.py,脚本,9_25 图库静态查看器,B,,,,前端参考
+scripts/build_gallery_review.py,脚本,图库质量审查,B,,,,未来需要
+scripts/build_identity_adjudication.py,脚本,弱 ID 人工核验材料,B,,,,保留
+scripts/build_reid_manifests.py,脚本,09_reid_baseline 清单,B,,,,保留
+scripts/evaluate_926_cross_date.py,脚本,9_26 跨日期评估,B,,,,保留
+scripts/evaluate_925_expanded_independent.py,脚本,9_25 expanded 独立评估,B,,,,保留
+scripts/improve_926_head_binding.py,脚本,9_26 绑定改进,B,,,,保留
+scripts/review_weak_ids.py,脚本,弱 ID 复核,B,,,,保留
+scripts/toy_baseline_reid.py,脚本,Toy baseline ResNet50+8 类最近类中心,B,,,,baseline 对照 历史但未被取代
+scripts/train_reid_baseline.py,脚本,ResNet50+GeM baseline 训练,B,,,,同上
+scripts/v2_gallery_stats.py,脚本,V2 统计,C,,,,报告辅助 功能简单
+scripts/audit_v2_data_assets.py,脚本,V2 数据审计,C,,,,历史审计
+scripts/00_check_config.py,脚本,配置自检,C,deprecated M0 系列的一部分,,,归档
+scripts/00_check_env.py,脚本,环境自检,C,,,,归档
+scripts/01_import_frames.py,脚本,抽帧导入,C,deprecated M0,,,归档
+scripts/03_check_dataset.py,脚本,数据集完整性检查,C,,,,归档
+scripts/04_select_annotation.py,脚本,标注抽样,C,,,,归档
+scripts/05_build_annotation_workspace.py,脚本,标注工作区建立,C,,,,归档
+scripts/06_check_annotation.py,脚本,标注校验,C,,,,归档
+scripts/07_audit_image_quality.py,脚本,图像质量审计,C,,,,归档
+scripts/m0_01~m0_19 m0_20~m0_24,脚本组,M0 全系列历史 pipeline 脚本 26 个,C,all M0 系列 DEPRECATED,,,归档
+scripts/m0_02_check_frames.py,脚本,存根 DEPRECATED,D,docstring 明确标记,,,可删
+scripts/m0_03_select_cow_annotation.py,脚本,存根 DEPRECATED,D,docstring 明确标记,,,可删
+scripts/m0_04_build_annotation_panel.py,脚本,存根 DEPRECATED,D,docstring 明确标记,,,可删
+scripts/m0_25_build_identity_registry_v1.py,脚本,V1 身份登记 已被当前身份表取代,D,,,,归档
+scripts/m0_26_build_identity_bank_v0.py,脚本,V0 身份图库,D,,,,归档
+scripts/m1_3_step1~m1_3_expand_925_gallery,脚本组,M1-3 pipeline 脚本 7 个,C,,,,归档
+scripts/00_reorganize_project.py,脚本,目录整理一次性脚本 已执行,D,,,,可删
+scripts/02_archive_models.py,脚本,模型归档一次性脚本 已执行 registry.yaml 由它生成,D,,,,归档
+tests/,测试根目录,,A,,,,
+tests/test_reid_v2_preprocessing.py,测试,ctreid 单元测试 alpha→mask BGR→RGB CHW,A,,2 pytest,,必须通过
+tests/test_config.py,测试,配置/路径解析,B,,,,保留
+tests/test_registry.py,测试,模型注册表,B,,,,保留
+tests/test_no_abs_paths.py,测试,无绝对路径合规,B,,,,保留
+tests/test_yolo_labels.py,测试,YOLO 标签检查,C,,,,旧 pipeline 测试 归档
+tests/test_docs_links.py,测试,文档链接有效性,D,,,,可简化
+archive/,归档目录 保留不动,,C,,,,
+archive/legacy_pipeline/,目录,1.6G 旧 pipeline 产物,C,,,,保留不动
+archive/old_versions/,目录,2.5G 旧模型权重,C,,,,保留不动
+archive/project_history/,目录,304M,C,,,,保留不动
+backups/v2_formal_update_20261210T200850/,目录,508KB V2 正式更新备份,A,,SHA256SUMS + manifest,,保留
+docs/,文档根目录,,A,,,,
+docs/archive/configs/videos_legacy.yaml,配置,旧视频配置,C,,,,归档
+reports/,审计/报告目录,,B,,,,
+PROJECT_STRUCTURE.md,文档,项目结构,A,,,,保留
+README.md,文档,项目入口,A,,,,保留
+requirements.txt,依赖,生产依赖,A,,,,保留
+requirements-dev.txt,依赖,开发依赖,A,,,,保留

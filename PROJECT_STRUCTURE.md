@@ -64,7 +64,7 @@
 |---|---|---|---|
 | `configs/` | 当前配置 | active | `project.yaml`、`core/project.yaml`、`models/*.yaml` |
 | `src/` | 当前库代码 | active | `ctreid/paths.py` 统一路径入口；`cow_reid/` 数据集与审计 |
-| `scripts/` | 当前与历史脚本 | active + historical | `build_926_*`、`improve_926_*`、`evaluate_926_*`、`train_reid_baseline.py` 为当前；`m0_*`、`m1_3_*` 为历史阶段脚本，仍被文档/复现流程引用，暂不移动 |
+| `scripts/` | 当前脚本（按 phase 分目录）与历史脚本 | active + historical | `phase_a_identity/01_build_ear_tag_registration_9_26.py`、`phase_c_association/*_9_26.py`、`phase_e_evaluation/02_evaluate_cross_date_9_26.py` 为当前主线；`m0_*`、`m1_3_*` 已归档到 `archive/disputed_scripts/` |
 | `data/identity/` | 身份锚点与只读接口 | active / protected | 不含耳标图片副本；耳标唯一来源在外部项目 |
 | `data/ear_tag_evidence/` | ReID 全帧与索引 | active / protected | 耳标原始裁剪已隔离到 `_quarantine_ear_tag_duplicates/` |
 | `data/cow_visual_gallery/` | 牛体图库 | active / protected | 9_25、9_25_expanded、9_26、9_26_improved |
@@ -109,12 +109,12 @@
 
 | 任务 | 脚本 | 输入 | 输出 |
 |---|---|---|---|
-| 9_26 耳标身份登记 | `scripts/build_926_ear_tag_registration.py` | `cow_ear_tag_detection/candidate_pool/9_26` + 原始 9_26 视频 | `cow_ear_tag_detection/ear_id_candidates/9_26/identity_registration/` |
-| 9_26 牛体图库 | `scripts/build_926_gallery.py` | 身份登记 metrics + 9_26 视频 + 牛体检测/分割 | `data/cow_visual_gallery/9_26/` |
-| 9_26 全量耳标检查 | `scripts/build_926_full_inspection.py` | candidate_pool + 图库 metadata | `cow_ear_tag_detection/ear_id_candidates/9_26/full_inspection/` |
-| 9_26 头部关联改进 | `scripts/improve_926_head_binding.py` | 旧图库 uncertain + 9_26 视频 | `data/cow_visual_gallery/9_26_improved/` + `reports/cow_segmentation_improvement/9_26_head_binding/` |
-| 第一版 ReID 训练 | `scripts/train_reid_baseline.py` | `data/cow_visual_gallery/9_25_expanded/` + features | `outputs/09_reid_baseline/` |
-| 9_25→9_26 评估 | `scripts/build_926_cross_date_queries.py`、`scripts/evaluate_926_cross_date.py` | 9_25 图库 + 9_26 证据 | `outputs/10_cross_date_925_926/` |
+| 9_26 耳标身份登记 | `scripts/phase_a_identity/01_build_ear_tag_registration_9_26.py` | `cow_ear_tag_detection/candidate_pool/9_26` + 原始 9_26 视频 | `cow_ear_tag_detection/ear_id_candidates/9_26/identity_registration/` |
+| 9_26 牛体图库 | `scripts/phase_c_association/01_build_gallery_9_26.py` | 身份登记 metrics + 9_26 视频 + 牛体检测/分割 | `data/cow_visual_gallery/9_26/` |
+| 9_26 全量耳标检查 | `scripts/phase_c_association/02_build_full_inspection_9_26.py` | candidate_pool + 图库 metadata | `cow_ear_tag_detection/ear_id_candidates/9_26/full_inspection/` |
+| 9_26 头部关联改进 | `scripts/phase_c_association/06_improve_head_binding_9_26.py` | 旧图库 uncertain + 9_26 视频 | `data/cow_visual_gallery/9_26_improved/` + `reports/cow_segmentation_improvement/9_26_head_binding/` |
+| 第一版 ReID 训练 | `scripts/phase_d_features/05_train_reid_baseline.py` | `data/cow_visual_gallery/9_25_expanded/` + features | `outputs/09_reid_baseline/` |
+| 9_25→9_26 评估 | `scripts/phase_c_association/04_build_cross_date_queries_9_26.py`、`scripts/phase_e_evaluation/02_evaluate_cross_date_9_26.py` | 9_25 图库 + 9_26 证据 | `outputs/10_cross_date_925_926/` |
 
 ---
 

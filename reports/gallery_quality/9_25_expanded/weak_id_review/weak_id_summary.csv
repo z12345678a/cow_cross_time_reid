@@ -1,0 +1,8 @@
+﻿ear_id,high_quality_samples,recommendation,complete_queries,complete_eligible,complete_correct,complete_accuracy,complete_tracks,complete_confusions,high_quality_queries,high_quality_eligible,high_quality_correct,high_quality_accuracy,high_quality_tracks,high_quality_confusions
+0696,0,无高质量样本，先补质量/复核，不进入训练,0,0,0,,0,,0,0,0,,0,
+0745,0,无高质量样本，先补质量/复核，不进入训练,0,0,0,,0,,0,0,0,,0,
+0716,0,无高质量样本，先补质量/复核，不进入训练,0,0,0,,0,,0,0,0,,0,
+0699,0,无高质量样本，先补质量/复核，不进入训练,0,0,0,,0,,0,0,0,,0,
+0827,0,无高质量样本，先补质量/复核，不进入训练,0,0,0,,0,,0,0,0,,0,
+0780,0,无高质量样本，先补质量/复核，不进入训练,0,0,0,,0,,0,0,0,,0,
+0675,0,无高质量样本，先补质量/复核，不进入训练,0,0,0,,0,,0,0,0,,0,

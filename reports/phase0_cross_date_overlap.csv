@@ -1,0 +1,12 @@
+﻿date_a,date_b,shared_same_number_count,shared_same_number_ids,reliable_confirmed_count,reliable_confirmed_ids,status,note
+9_25,11_2,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_25,11_3,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_26,11_2,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_26,11_3,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_27,11_2,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_27,11_3,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_28,11_2,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_28,11_3,0,,0,,no_identity_records_on_test_date,测试日期尚无身份登记；交集为 0
+9_29,11_2,0,,0,,no_identity_records,9_29 与测试日期均无 Ear ID 登记
+9_29,11_3,0,,0,,no_identity_records,9_29 与测试日期均无 Ear ID 登记
+9_25,9_26,3,0699;0770;0795,0,,same_number_unverified,有效样本层重叠 3 个；关系层 4 个（含 0696，其 9_25 样本全部剔除）；6 条关系全部 UNKNOWN，不能计为可靠交集
